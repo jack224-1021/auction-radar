@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法拍雷達｜土地・房屋・動產拍賣情報與判讀</title><meta name="description" content="法拍雷達：土地、法拍屋、動產全品類整合，單縣市版、全國版，風險紅旗、總成本試算、土地專業判讀。">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#26160c"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f1e9;color:#241a12;line-height:1.6}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}.hero{background:linear-gradient(135deg,#26160c,#4a2a12);color:#fff;padding:34px 0 44px}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:58px;height:58px;border-radius:14px}.brand h1{margin:0;font-size:34px}.brand small{color:#e8b86a;letter-spacing:2px}
+.hero h2{font-size:42px;line-height:1.25;margin:34px 0 10px}.hero h2 b{color:#f0b95e}.hero p{color:#ead9c2;font-size:18px;max-width:760px}
+.pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:6px 14px;border-radius:99px;margin:4px 4px 0 0}
+.btn{display:inline-block;background:#e8963c;color:#fff;border:0;padding:13px 24px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid #e8b86a;color:#f0c987}
+section{padding:42px 0}h2.sec{font-size:30px;margin:0 0 8px}.sub{color:#7a6753;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 18px #0001}
+.card h3{margin-top:0}.price{font-size:34px;font-weight:800;color:#b45f12}.price small{font-size:15px;color:#7a6753}
+.hot{border:2px solid #e8963c;position:relative}.tag{position:absolute;top:-13px;left:20px;background:#e8963c;color:#fff;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #eee2d2}th{background:#26160c;color:#f0c987}
+.yes{color:#1a7f4b;font-weight:700}.no{color:#b0a090}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}select,input{padding:11px;border:1px solid #d8c8b2;border-radius:10px;font-size:15px;background:#fff}
+.case .meta{color:#7a6753;font-size:14px}.flag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;margin:2px}.r{background:#fde3e0;color:#b3261e}.y{background:#fdf0d5;color:#8a5a00}.g{background:#dff2e5;color:#1a7f4b}
+.detail{display:none;background:#faf5ec;border-radius:12px;padding:14px;margin-top:12px}.detail.open{display:block}
+label{display:block;margin:10px 0 4px;font-weight:600}form input,form select{width:100%}
+footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{color:#f0c987}
+#adminBar{display:none;background:#b3261e;color:#fff;padding:10px;text-align:center;font-weight:700}
+@media(max-width:640px){.hero h2{font-size:30px}.brand h1{font-size:26px}}
+</style></head><body>
+<div id="adminBar">主席最高權限測試模式：全方案全解鎖 <button onclick="exitAdmin()">退出</button></div>
+<header class="hero"><div class="wrap">
+<div class="brand"><img src="logo.png" alt="法拍雷達 LOGO"><div><h1>法拍雷達</h1><small>AUCTION RADAR・土地・房屋・動產</small></div></div>
+<h2>土地、法拍屋、動產<br>一個平台<b>全盯住</b>，還幫你判讀風險</h2>
+<p>整合司法院、行政執行署、國產署與政府變賣官方公告。不只通知你有案，還告訴你點不點交、風險在哪、總共要準備多少現金。功能比老牌法拍資訊商更多，價格更便宜——單縣市年費只要 NT$3,600。</p>
+<span class="pill">全品類：土地＋房屋＋動產</span><span class="pill">單縣市版</span><span class="pill">風險紅旗</span><span class="pill">總成本試算</span><span class="pill">土地工程判讀</span>
+<p style="margin-top:24px"><a class="btn" href="#trial">免費試用 7 天</a> <a class="btn ghost" href="#pricing">看方案價格</a></p>
+<p style="font-size:14px">📱 手機加入主畫面即可像 APP 使用（iPhone：Safari 分享→加入主畫面；Android：瀏覽器選單→安裝應用程式）</p>
+</div></header>
+<section><div class="wrap"><h2 class="sec">先選你要盯的，系統幫你配對</h2><p class="sub">每天官方公告很多，不用全部看。選縣市、品類與底價，只顯示符合的；正式訂閱後新案、降價、停拍即時通知。</p>
+<div class="filters">
+<select id="fCounty"><option value="">全部縣市</option><option>高雄市</option><option>臺南市</option><option>屏東縣</option><option>臺中市</option><option>臺北市</option><option>桃園市</option></select>
+<select id="fType"><option value="">全部品類</option><option>土地</option><option>房屋</option><option>動產</option></select>
+<select id="fPrice"><option value="0">底價不限</option><option value="100">100萬以下</option><option value="500">500萬以下</option><option value="1000">1,000萬以下</option></select>
+<select id="fDeliver"><option value="">點交不限</option><option value="點交">只要點交</option><option value="不點交">不點交（高手區）</option></select>
+<button class="btn" onclick="filterCases()">開始配對</button></div>
+<p id="matchInfo" class="sub"></p><div class="grid" id="cases"></div>
+<p class="sub" style="margin-top:14px">※ 下方為示範案件呈現格式；正式版每日串接官方公告（司法院／行政執行署／國產署），每案附官方公告原文連結，以官方公告為準。</p>
+</div></section>
+<section style="background:#fff"><div class="wrap"><h2 class="sec">為什麼比老牌法拍平台更好用</h2><p class="sub">老牌資訊商（如 104 法拍網）單一縣市年費約 NT$5,000–9,000、多縣市疊加收費；我們單縣市 NT$3,600／年，全國版也不綁縣市。</p>
+<div style="overflow-x:auto"><table><tr><th>功能</th><th>法拍雷達</th><th>老牌法拍資訊商</th><th>官方免費查詢</th></tr>
+<tr><td>土地＋房屋＋動產全品類</td><td class="yes">✓ 全整合</td><td>以不動產為主</td><td>分散各網站</td></tr>
+<tr><td>單縣市價格</td><td class="yes">NT$3,600／年</td><td>約 NT$5,000–9,000／年</td><td>免費但無通知</td></tr>
+<tr><td>全國不限縣市</td><td class="yes">NT$499／月起</td><td>逐縣市疊加</td><td class="yes">✓</td></tr>
+<tr><td>風險紅旗白話判讀</td><td class="yes">✓ 紅黃綠燈</td><td>資料呈現為主</td><td class="no">—</td></tr>
+<tr><td>總成本現金試算</td><td class="yes">✓ 一鍵試算</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>土地工程模組（分區/排水/水保/光電）</td><td class="yes">✓ 恒典獨有</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>動產（車/設備/股票/精品）通知</td><td class="yes">✓</td><td>幾乎不做</td><td>分散</td></tr>
+<tr><td>降價/停拍/改期推播</td><td class="yes">✓</td><td>部分</td><td class="no">—</td></tr>
+<tr><td>訂閱送電子書</td><td class="yes">✓《如何挑選房地產》</td><td>課程綁會員</td><td class="no">—</td></tr>
+</table></div></div></section>
+<section id="pricing"><div class="wrap"><h2 class="sec">方案價格，公開透明不用打電話問</h2><p class="sub">首波訂閱優惠：任一付費方案首次開通，送《如何挑選房地產》電子書 1 本（Email 交付，每人限 1 本）。免費試用 7 天贈 1 份完整判讀報告。</p>
+<div class="grid">
+<div class="card"><h3>免費試用</h3><div class="price">NT$0<small>／7 天</small></div><p>每日精選 2 件<br>基本配對查詢<br>贈 1 份完整判讀</p><a class="btn" href="#trial">開始試用</a></div>
+<div class="card"><h3>單縣市版</h3><div class="price">NT$299<small>／月・年繳 NT$3,600</small></div><p>自選 1 個縣市全品類<br>新案/降價/停拍通知<br>風險紅旗＋總成本試算<br>收藏與拍賣日提醒</p><a class="btn" href="#trial">選單縣市版</a></div>
+<div class="card hot"><span class="tag">最受歡迎</span><h3>全國標準版</h3><div class="price">NT$499<small>／月・年繳 NT$4,990</small></div><p>全國不限縣市全品類<br>全部配對推播<br>紅旗＋總成本＋拍次追蹤<br>訂閱送電子書</p><a class="btn" href="#trial">選標準版</a></div>
+<div class="card"><h3>全國專業版</h3><div class="price">NT$999<small>／月・年繳 NT$9,990</small></div><p>標準版全部功能<br>AI 判讀每月 5 份<br>土地工程深度模組<br>拍定結果與折數分析</p><a class="btn" href="#trial">選專業版</a></div>
+<div class="card"><h3>雙雷達組合</h3><div class="price">NT$1,299<small>／月起</small></div><p>法拍雷達＋投標雷達<br>共用帳號一次訂閱<br>標案與土地客群全包</p><a class="btn" href="#trial">選組合包</a></div>
+<div class="card"><h3>單件判讀</h3><div class="price">NT$399<small>／件</small></div><p>不訂閱也能買<br>單案風險＋總成本報告<br>1 個工作天交付</p><a class="btn" href="#trial">買單件判讀</a></div>
+</div></div></section>
+<section style="background:#fff"><div class="wrap"><h2 class="sec">恒典專業，土地判讀沒人比我們懂</h2><p class="sub">法拍土地風險最高：持分、農地資格、道路用地、排水淹水、水保出流、能不能開發。恒典長期工程實務，逐案幫你看。</p>
+<div class="grid">
+<div class="card"><h3>🏞 土地模組</h3><p>使用分區、農地資格、臨路條件、排水與淹水提示、水保/出流管制、光電開發潛力。</p></div>
+<div class="card"><h3>🏠 房屋模組</h3><p>點交狀態、占用情形、屋齡結構提示、周邊行情比對、租金投報粗估。</p></div>
+<div class="card"><h3>🚗 動產模組</h3><p>車輛欠稅罰鍰提醒、機械設備搬運成本、123 聯合拍賣日曆、股票精品分類通知。</p></div>
+<div class="card"><h3>📚 恒典文化購書</h3><p>《如何挑選房地產》等專業書籍，先看試讀再決定。</p><a class="btn" href="https://jack224-1021.github.io/hengdian-culture/?utm_source=auction-radar" target="_blank" rel="noopener">前往恒典文化購書・看試讀 ›</a></div>
+</div></div></section>
+<section id="trial"><div class="wrap" style="max-width:720px"><h2 class="sec">免費試用／訂閱登記</h2><p class="sub">填寫後銷售部 24 小時內聯繫開通；刷卡金流與匯款皆可，確認付款後開通並寄送贈書。</p>
+<form id="trialForm"><label>方案</label><select id="plan"><option>免費試用7天</option><option>單縣市版 NT$299/月</option><option>全國標準版 NT$499/月</option><option>全國專業版 NT$999/月</option><option>雙雷達組合 NT$1,299/月</option><option>單件判讀 NT$399</option></select>
+<label>想盯的縣市（單縣市版必填）</label><input id="county" placeholder="例：高雄市">
+<label>姓名／公司</label><input id="name" required><label>Email</label><input id="email" type="email" required>
+<label>電話／LINE ID</label><input id="contact"><label>想找的類型</label><input id="want" placeholder="例：高雄土地、點交透天、便宜車輛">
+<p><label style="font-weight:400"><input type="checkbox" required style="width:auto"> 我同意平台以 Email／LINE 聯繫開通事宜，並了解判讀為資訊服務、不保證得標獲利。</label></p>
+<button class="btn" type="submit">送出登記</button><p id="formMsg"></p></form></div></section>
+<footer><div class="wrap">
+<p>法拍雷達資料來源：司法院、法務部行政執行署、國產署等官方公開公告，以官方公告為準。本平台為資訊與判讀服務，不代標、不經手保證金與投標金、不保證得標或獲利；複雜案件建議洽律師／地政士。</p>
+<p><a href="https://jack224-1021.github.io/hengdian-tender/">投標雷達</a>・<a href="https://jack224-1021.github.io/hengdian-culture/">恒典文化購書</a>・客服 LINE @144hombm</p>
+<p>© 2026 恒典管理顧問有限公司 版權所有</p></div></footer>
+<script>
+const CASES=[
+{t:'高雄市鳳山區透天厝',type:'房屋',county:'高雄市',price:680,round:'第2拍',deliver:'點交',date:'7天後',flags:[['g','點交'],['y','屋齡較高']],note:'點交案件適合自住客；總成本含契稅與修繕預留約需準備底價外 8–12%。'},
+{t:'臺南市安南區農地',type:'土地',county:'臺南市',price:420,round:'第1拍',deliver:'不點交',date:'10天後',flags:[['y','農地資格'],['y','臨路待確認']],note:'農地須確認承買資格與農用證明；恒典可協助排水與開發潛力判讀。'},
+{t:'屏東縣持分土地',type:'土地',county:'屏東縣',price:95,round:'第3拍',deliver:'不點交',date:'5天後',flags:[['r','持分'],['r','優先承買權']],note:'持分案共有人有優先承買權，適合熟悉分割訴訟的投資客，新手慎入。'},
+{t:'臺中市工業區廠房',type:'房屋',county:'臺中市',price:2800,round:'第1拍',deliver:'點交',date:'14天後',flags:[['g','點交'],['y','設備不含']],note:'廠房注意使用分區與消防安檢；設備是否含在拍賣範圍須看公告。'},
+{t:'行政執行署拍賣休旅車',type:'動產',county:'高雄市',price:38,round:'123聯合拍賣',deliver:'點交',date:'每月第1個週二',flags:[['y','欠稅罰鍰待查']],note:'車輛拍定後須辦過戶驗車，並確認欠稅罰鍰由誰負擔。'},
+{t:'臺北市大樓套房',type:'房屋',county:'臺北市',price:890,round:'第2拍',deliver:'不點交',date:'8天後',flags:[['r','不點交'],['y','占用情形']],note:'不點交須自行協商搬遷，時間成本高，出價應預留折價空間。'},
+{t:'桃園市機械設備一批',type:'動產',county:'桃園市',price:120,round:'第1拍',deliver:'點交',date:'6天後',flags:[['y','搬運成本']],note:'設備須自備搬運與倉儲，標前先估搬運費再出價。'},
+{t:'高雄市道路用地',type:'土地',county:'高雄市',price:210,round:'第4拍',deliver:'不點交',date:'9天後',flags:[['r','道路用地'],['y','徵收時程未定']],note:'道路用地等徵收，時程不確定，屬長期資金布局。'}];
+function render(list){document.getElementById('cases').innerHTML=list.map((c,i)=>'<div class="card case"><h3>'+c.t+'</h3><p class="meta">'+c.type+'・'+c.county+'・'+c.round+'・拍賣：'+c.date+'</p><div class="price">NT$'+c.price+'萬<small> 底價（示範）</small></div><p>'+c.flags.map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</p><button class="btn" onclick="toggle('+i+')">本案判讀＋總成本</button><div class="detail" id="d'+i+'"><p>'+c.note+'</p><p>保證金約 NT$'+Math.round(c.price*0.2)+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(c.price*1.1)+'萬（含稅費規費預留，示範試算）</p></div></div>').join('')||'<p>目前條件無符合示範案件，訂閱後有新案即通知。</p>';
+document.getElementById('matchInfo').textContent='配對到 '+list.length+' 件（示範池）';}
+function toggle(i){document.getElementById('d'+i).classList.toggle('open')}
+function filterCases(){const co=document.getElementById('fCounty').value,ty=document.getElementById('fType').value,pr=+document.getElementById('fPrice').value,de=document.getElementById('fDeliver').value;
+render(CASES.filter(c=>(!co||c.county===co)&&(!ty||c.type===ty)&&(!pr||c.price<=pr)&&(!de||c.deliver===de)))}
+render(CASES);
+const q=new URLSearchParams(location.search);
+if(q.get('admin')==='chairman')localStorage.setItem('ar_admin','1');
+if(q.get('admin')==='0')localStorage.removeItem('ar_admin');
+if(localStorage.getItem('ar_admin'))document.getElementById('adminBar').style.display='block';
+function exitAdmin(){localStorage.removeItem('ar_admin');location.href=location.pathname}
+document.getElementById('trialForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('formMsg');msg.textContent='送出中…';
+const v=id=>document.getElementById(id).value;
+try{const r=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達登記-'+v('plan')+'-'+v('name'),方案:v('plan'),縣市:v('county'),姓名公司:v('name'),Email:v('email'),聯絡:v('contact'),需求:v('want')})});
+msg.textContent=r.ok?'✅ 登記成功，銷售部將聯繫您開通。':'送出失敗，請加 LINE @144hombm 聯繫。'}catch(_){msg.textContent='送出失敗，請加 LINE @144hombm 聯繫。'}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
