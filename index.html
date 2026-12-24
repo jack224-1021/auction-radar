@@ -5,7 +5,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f1e9;color:#241a12;line-height:1.6}
 .wrap{max-width:1180px;margin:auto;padding:0 18px}.hero{background:linear-gradient(135deg,#26160c,#4a2a12);color:#fff;padding:28px 0 30px}
-.brand{display:flex;align-items:center;gap:14px}.brand img{width:58px;height:58px;border-radius:14px}.brand h1{margin:0;font-size:34px}.brand small{color:#e8b86a;letter-spacing:2px}
+.brand{display:flex;align-items:center;gap:14px}.tech-brand{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:3px 10px 3px 3px;border:1px solid #e8b86a66;border-radius:99px;background:#fffdf7;color:#6b5a26;font-size:12px;font-weight:700;letter-spacing:1px;white-space:nowrap}.brand .tech-brand img{width:24px!important;height:24px!important;border-radius:50%;object-fit:cover;flex:0 0 auto}.tech-foot{display:inline-flex;align-items:center;gap:8px;margin:6px 0}footer .tech-foot img{width:34px!important;height:34px!important;border-radius:50%;object-fit:cover}.brand img{width:58px;height:58px;border-radius:14px}.brand h1{margin:0;font-size:34px}.brand small{color:#e8b86a;letter-spacing:2px}
 .hero h2{font-size:40px;line-height:1.25;margin:26px 0 10px}.hero h2 b{color:#f0b95e}.hero p{color:#ead9c2;font-size:17px;max-width:780px}
 .pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:6px 14px;border-radius:99px;margin:4px 4px 0 0}
 .btn{display:inline-block;background:#e8963c;color:#fff;border:0;padding:12px 22px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
@@ -75,7 +75,7 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 </style></head><body>
 <div id="adminBar">最高權限測試模式：全方案全解鎖 <button onclick="exitAdmin()">退出</button></div>
 <header class="hero"><div class="wrap">
-<div class="brand"><img src="logo.png" alt="法拍雷達 LOGO" width="58" height="58"><div><h1>法拍雷達</h1><small>AUCTION RADAR・土地・房屋・動產</small></div></div>
+<div class="brand"><img src="logo.png" alt="法拍雷達 LOGO" width="58" height="58"><div><h1>法拍雷達</h1><small>AUCTION RADAR・土地・房屋・動產</small><br><span class="tech-brand"><img src="hengdian-tech-logo.png" alt="恒典科技 LOGO" width="24" height="24">恒典科技出品</span></div></div>
 <h2>先算利潤，再決定投不投<br>底價 vs 附近實價，<b>預估獲利先給你</b></h2>
 <p>整合司法院、行政執行署、國產署官方公告。每案先給結論：輸入附近實價每坪，立刻算預估獲利、報酬率與出價上限；標的在哪看地圖街景，地上物怎麼排除有專區，總共要準備多少現金一次算清。單縣市年費只要 NT$3,600，比老牌法拍資訊商便宜。</p>
 <span class="pill">全品類：土地＋房屋＋動產</span><span class="pill">單縣市版 NT$299/月</span><span class="pill">全國版 NT$499/月</span><span class="pill">專業版 NT$999/月</span><span class="pill">風險紅旗</span><span class="pill">總成本試算</span>
@@ -197,7 +197,7 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <footer><div class="wrap">
 <p>法拍雷達資料來源：司法院、法務部行政執行署、財政部國有財產署等官方公開公告；地圖底圖為內政部國土測繪中心臺灣通用電子地圖 WMTS 開放服務，以官方公告為準。本平台為資訊與判讀服務，不代標、不經手保證金與投標金、不保證得標或獲利；複雜案件建議洽律師／地政士。</p>
 <p><a href="https://jack224-1021.github.io/hengdian-tender/">投標雷達</a>・<a href="https://jack224-1021.github.io/hengdian-culture/">恒典文化購書</a>・客服 LINE @144hombm</p>
-<p>© 2026 恒典管理顧問有限公司 版權所有</p></div></footer>
+<p><span class="tech-foot"><img src="hengdian-tech-logo.png" alt="恒典科技 LOGO" width="34" height="34"><b>恒典科技出品</b></span></p><p>© 2026 恒典管理顧問有限公司 版權所有</p></div></footer>
 <script>
 const COUNTIES=['臺北市','新北市','桃園市','臺中市','臺南市','高雄市','基隆市','新竹市','嘉義市','新竹縣','苗栗縣','彰化縣','南投縣','雲林縣','嘉義縣','屏東縣','宜蘭縣','花蓮縣','臺東縣','澎湖縣','金門縣','連江縣'];
 const sel=document.getElementById('fCounty');COUNTIES.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
