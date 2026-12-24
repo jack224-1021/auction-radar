@@ -35,6 +35,8 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 #tileMap{position:relative;height:420px;overflow:hidden;border-radius:14px;background:#e8e2d4}
 #tileMap img{position:absolute;width:256px;height:256px}
 .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:34px;z-index:3;text-shadow:0 2px 4px #0008}
+.hl{position:absolute;left:50%;top:50%;width:110px;height:110px;transform:translate(-50%,-50%);background:#fff20066;border:3px solid #e6c200;border-radius:50%;z-index:2}
+.bigmap{display:block;text-align:center;font-size:19px;padding:16px;margin:12px 0}
 .f18{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
 .f18 div{background:#fff;border:1px solid #eee2d2;border-radius:10px;padding:9px;font-size:13px}
 .f18 b{display:block;font-size:14px}.st{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
@@ -193,7 +195,7 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <div id="mapModal" role="dialog" aria-label="土地位置地圖"><div class="mapbox">
 <button class="btn ghost" style="float:right;color:#b45f12;border-color:#e8963c" onclick="closeMap()">關閉 ✕</button>
 <h3 id="mapTitle" style="margin-top:0">土地位置</h3><div id="mapBody"></div>
-<p class="mapattr">底圖：內政部國土測繪中心「臺灣通用電子地圖」WMTS 開放服務（免申請介接）。地籍圖與地號座標 API 依國土測繪圖資服務雲規定僅供政府機關、國營機構及學術單位申請，本站不繞過申請取得；無座標案件請用下方國土測繪圖資服務雲地號定位查正確位置。座標僅供找大概位置，不代表界址，實際以地政事務所地籍圖謄本與現場為準；街景拍到的不保證就是標的。</p>
+<p class="mapattr">底圖：內政部國土測繪中心「臺灣通用電子地圖」WMTS 開放服務（免申請介接）。「看地籍圖・標的反黃」用國土測繪圖資服務雲免申請圖臺入口（WEB_005），官方圖臺自動定位並將標的宗地反黃，開新分頁顯示（官方站禁止嵌入本站）；地籍圖磚（DMAPS）與地號座標 API 屬需申請訂閱服務，民營公司可申請，本站申請核准前不繞過取得。座標僅供找大概位置，不代表界址，實際以地政事務所地籍圖謄本與現場為準；街景拍到的不保證就是標的。</p>
 </div></div>
 <div id="manModal" style="display:none;position:fixed;inset:0;background:#000a;z-index:50;padding:18px"><div class="mapbox">
 <button class="btn ghost" style="float:right;color:#b45f12;border-color:#e8963c" onclick="closeMan()">關閉 ✕</button>
@@ -343,13 +345,15 @@ function streetUrl(c){return hasCoord(c)?'https://www.google.com/maps/@?api=1&ma
 function gmapUrl(c){return hasCoord(c)?'https://www.google.com/maps/search/?api=1&query='+c.lat+','+c.lng
 :'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(landQuery(c))}
 function tileXY(lat,lng,z){const n=2**z,x=(lng+180)/360*n,lr=lat*Math.PI/180,y=(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n;return[x,y]}
-function openMap(i){const c=window._shown[i];document.getElementById('mapTitle').textContent='土地位置：'+landQuery(c);
+function openMap(i){const c=window._shown[i];document.getElementById('mapTitle').textContent='標的位置：'+landQuery(c);
 const m=document.getElementById('mapModal'),b=document.getElementById('mapBody');m.classList.add('open');
-if(hasCoord(c)){const z=16,[x,y]=tileXY(+c.lat,+c.lng,z),tx=Math.floor(x),ty=Math.floor(y);
+const go=c.goland?'<a class="btn bigmap" target="_blank" rel="noopener" href="'+esc(c.goland)+'">🟨 看地籍圖・標的反黃（官方圖臺）</a><p style="margin:4px 0">點開直接定位到這筆地號，標的宗地反黃，看得到跟周邊道路、地段的相對位置；圖臺內可切換正射影像。</p>':'';
+if(hasCoord(c)){const z=17,[x,y]=tileXY(+c.lat,+c.lng,z),tx=Math.floor(x),ty=Math.floor(y);
 let imgs='';for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const left=(tx+dx-x)*256+430,top=(ty+dy-y)*256+210;
-imgs+='<img alt="" style="left:calc(50% + '+(left-430)+'px);top:calc(50% + '+(top-210)+'px)" src="https://wmts.nlsc.gov.tw/wmts/EMAP/default/EPSG:3857/'+z+'/'+(ty+dy)+'/'+(tx+dx)+'">'}
-b.innerHTML='<div id="tileMap">'+imgs+'<div class="pin">📍</div></div><p>座標 '+c.lat+', '+c.lng+'（地號中心點附近，非界址）</p><p><a class="btn" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">Google 地圖開啟</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">Google 街景</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="https://maps.nlsc.gov.tw/">國土測繪圖資服務雲</a></p>';
-}else{b.innerHTML='<p>本案公告只有地段地號、尚無座標。地號查座標屬國土測繪中心申請制地籍 API（政府／國營／學術申請），本站不冒用。請這樣查正確位置：</p><ol><li>開「國土測繪圖資服務雲」→ 定位查詢 → 地籍查詢</li><li>輸入：<b>'+esc(landQuery(c))+'</b> <button class="btn" style="padding:6px 12px" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(landQuery(c)).replace(/'/g,"")+'\')">複製地號</button></li><li>圖層設定套疊「地籍圖」即可看到宗地位置與座標，再貼到 Google 地圖看街景。</li></ol><p><a class="btn" target="_blank" rel="noopener" href="https://maps.nlsc.gov.tw/">開國土測繪圖資服務雲查地號</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">Google 地圖搜尋地段</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">街景（搜尋）</a></p>'}}
+imgs+='<img alt="" style="left:calc(50% + '+(left-430)+'px);top:calc(50% + '+(top-210)+'px)" src="https://wmts.nlsc.gov.tw/wmts/EMAP/default/EPSG:3857/'+z+'/'+(ty+dy)+'/'+(tx+dx)+'">'
++'<img alt="" style="left:calc(50% + '+(left-430)+'px);top:calc(50% + '+(top-210)+'px);opacity:.85" src="https://wmts.nlsc.gov.tw/wmts/LANDSECT/default/EPSG:3857/'+z+'/'+(ty+dy)+'/'+(tx+dx)+'">'}
+b.innerHTML=go+'<div id="tileMap">'+imgs+'<div class="hl"></div><div class="pin">📍</div></div><p>黃圈為標的大概位置（座標 '+c.lat+', '+c.lng+'，地號中心點附近，非宗地界址；精確反黃範圍看上方官方地籍圖）</p><p><a class="btn" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 Google 街景（標的座標）</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">Google 地圖開啟</a></p>';
+}else{b.innerHTML=go+'<p>街景：本案尚無座標，先用地段搜尋街景位置；精確位置以官方地籍圖反黃為準。</p><p><a class="btn" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景（搜尋地段）</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">Google 地圖搜尋</a> <button class="btn ghost" style="color:#b45f12;border-color:#e8963c" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(landQuery(c)).replace(/'/g,"")+'\')">複製地號</button></p>'}}
 function closeMap(){document.getElementById('mapModal').classList.remove('open')}
 document.getElementById('mapModal').addEventListener('click',e=>{if(e.target.id==='mapModal')closeMap()});
 function toggle(i){document.getElementById('d'+i).classList.toggle('open')}
