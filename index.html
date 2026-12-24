@@ -65,6 +65,15 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 .inputrow .btn{white-space:nowrap;padding:13px 22px}
 .profit .note{font-size:13.5px;color:#7a6753;margin-top:12px;line-height:1.65}
 .profit table td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rpsamples{margin-top:14px;background:#fff;border:1px solid #f0ddc2;border-radius:12px;padding:12px 14px}
+.rpsamples h4{margin:0 0 8px;font-size:15px}
+.rpsamples .src{font-size:12.5px;color:#7a6753;line-height:1.6;margin-top:8px}
+.rpsamples table{font-size:13.5px}
+.rpsamples th{background:#fdf0d5;color:#7a4a12;padding:6px 8px;white-space:nowrap}
+.rpsamples td{padding:6px 8px;vertical-align:top}
+.rpsamples td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rpsamples td.place{word-break:break-all;line-height:1.55}
+@media(max-width:640px){.rpsamples{padding:10px}.rpsamples table{font-size:12.5px}.rpsamples th,.rpsamples td{padding:5px 4px}}
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
 .actions .btn{text-align:center;padding:13px 8px;font-size:16px;white-space:nowrap}
 .official{font-size:14.5px;color:#7a6753}.official a{color:#b45f12;font-weight:700}
@@ -265,6 +274,18 @@ if(!pg||!mv)return null;const market=mv*pg,tax=price*0.06,extra=tax+(removal??re
 const profit=market-price-extra,invest=price+extra,roi=invest?profit/invest*100:0;
 return{pg,market,price,tax,extra,profit,roi,ratio:market?price/market*100:0,
 cap85:market*0.85-extra,cap80:market*0.80-extra,cap90:market*0.90-extra}}
+function rocDate(s){s=String(s||'');return /^\d{7}$/.test(s)?s.slice(0,3)+'/'+s.slice(3,5)+'/'+s.slice(5):s}
+function realSamples(rp){const ss=(rp&&rp.samples||[]).filter(s=>s.place&&s.totalWan);if(!ss.length)return '';
+const isBuild=ss[0].kind==='建物';
+const rows=ss.map(s=>{const ping=parseFloat(s.areaM2)/3.305785;
+return '<tr><td class="place">'+esc(s.place)+(s.form?'<br><small>'+esc(s.form)+'</small>':'')+'</td>'
++'<td class="num">'+esc(rocDate(s.date))+'</td>'
++'<td class="num"><b>NT$'+(+s.totalWan).toLocaleString(undefined,{maximumFractionDigits:1})+'萬</b></td>'
++'<td class="num">'+(+s.wanPerPing).toFixed(2)+'萬/坪</td>'
++'<td class="num">'+(isFinite(ping)?ping.toFixed(1)+'坪':'—')+'</td></tr>'}).join('');
+return '<div class="rpsamples"><h4>📋 實價登錄明細（'+esc(rp.scope)+'・'+esc(rp.categoryUsed||rp.category)+'，最近 '+ss.length+' 筆／共 '+rp.n+' 筆）</h4>'
++'<div style="overflow-x:auto"><table><tr><th>'+(isBuild?'地址':'地號')+'</th><th>成交日（民國）</th><th>成交總價</th><th>每坪</th><th>面積</th></tr>'+rows+'</table></div>'
++'<div class="src">來源：內政部地政司實價登錄批次開放資料（政府資料開放授權），金額為申報成交總價、真實查出不估算；多筆土地合併交易之總價為整筆合計、地號全列。上方實價為同範圍同類型中位數。</div></div>'}
 function profitBox(c,i){const pg=pingOf(c),pp=perPingOf(c),gmv=+document.getElementById('fMv').value||0;
 const seg=segmentOf(c),rp=realOf(c),autoMv=gmv||(rp?rp.medianWanPerPing:0);
 const cell=(lab,id,num,hint)=>'<div class="pcell"><div class="lab">'+lab+'</div><div class="num" id="'+id+i+'">'+num+'</div><div class="hint">'+hint+'</div></div>';
@@ -278,7 +299,7 @@ return '<div class="profit" id="pb'+i+'"><div class="profit-title">💰 先看�
 +'<label>排除／整理預留（萬）<input id="prm'+i+'" type="number" step="1" min="0" value="'+removalEst(c)+'"></label>'
 +'<button class="btn" onclick="showProfit('+i+')">算預估獲利</button></div>'
 +(rp?'<div class="note">📈 <b>已自動帶入實價 '+rp.medianWanPerPing+' 萬/坪</b>：'+esc(rp.scope)+'・'+esc(rp.categoryUsed||rp.category)+'・近一年成交中位數（n='+rp.n+'，P25–P75 '+rp.p25+'–'+rp.p75+' 萬/坪，內政部實價登錄）。官方批次資料無座標、無法精確 300 公尺，故以同地段→同區同類型比對；可自行改數字。</div>':'<div class="note">查實價：點下方「📈 附近實價」選土地查「'+esc(seg)+'」近一年單價填回來。</div>')
-+'<div id="pr'+i+'"></div></div>'}
++'<div id="pr'+i+'"></div>'+(rp?realSamples(rp):'')+'</div>'}
 function copySeg(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert('已複製地段：'+t+'，貼到實價登錄「地段名稱」查詢')}
 function showProfit(i){const c=window._shown[i],mv=+document.getElementById('pmv'+i).value,rm=+document.getElementById('prm'+i).value;
 const o=document.getElementById('pr'+i),box=document.getElementById('pb'+i),r=profitCalc(c,mv,rm);
