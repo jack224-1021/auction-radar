@@ -35,7 +35,11 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 #tileMap{position:relative;height:420px;overflow:hidden;border-radius:14px;background:#e8e2d4}
 #tileMap img{position:absolute;width:256px;height:256px}
 .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:34px;z-index:3;text-shadow:0 2px 4px #0008}
-.mapattr{font-size:12px;color:#7a6753;margin-top:6px}
+.f18{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.f18 div{background:#fff;border:1px solid #eee2d2;border-radius:10px;padding:9px;font-size:13px}
+.f18 b{display:block;font-size:14px}.st{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.st.ok{background:#dff2e5;color:#1a7f4b}.st.est{background:#fdf0d5;color:#8a5a00}.st.man{background:#fde3e0;color:#b3261e}
+.f18 a{color:#b45f12;font-weight:700}.mapattr{font-size:12px;color:#7a6753;margin-top:6px}
 @media(max-width:640px){#tileMap{height:320px}{.hero h2{font-size:29px}.brand h1{font-size:26px}nav.tabs button{padding:8px 13px;font-size:14px}}
 </style></head><body>
 <div id="adminBar">最高權限測試模式：全方案全解鎖 <button onclick="exitAdmin()">退出</button></div>
@@ -90,6 +94,7 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <div class="card"><h3><span class="flag y">黃旗</span> 查清再投</h3><p>屋齡高、臨路待確認、設備不含、車輛欠稅罰鍰、搬運成本、優先承買權期限。</p></div>
 <div class="card"><h3><span class="flag g">綠旗</span> 相對單純</h3><p>點交、全部產權、公告資訊完整、總成本算得清，仍須看現場與公告原文。</p></div>
 <div class="card"><h3>🏞 土地工程模組</h3><p>使用分區、農地資格、臨路、排水淹水、水保／出流管制、光電潛力——恒典工程實務逐案判讀。</p></div>
+<div class="card"><h3>🧭 十八項判讀功能</h3><p>每案判讀區內含 18 項：VIP 內容、是否拍賣過、謄本坪數、實價行情、平面圖、產權查封、行情通、地籍圖資、土地漲價額、降價比三級（99%／100%／131% 門檻判讀）、拍賣紀錄、全棟地址謄本、幾房隔局、類建蔽率、得標人背景、實價成交紀錄。公開資料直接提供或估算；需謄本／人工查核者標「人工申請」，不造假數據。</p></div>
 <div class="card"><h3>📚 恒典文化購書</h3><p>《法拍屋第一次就上手》《如何挑選房地產》先看試讀再決定。</p><a class="btn" href="https://jack224-1021.github.io/hengdian-culture/?utm_source=auction-radar" target="_blank" rel="noopener">前往恒典文化購書・看試讀 ›</a></div>
 </div></div></section></div>
 
@@ -98,8 +103,8 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <div class="grid">
 <div class="card"><h3>免費試用</h3><div class="price">NT$0<small>／7 天</small></div><p>每日精選 2 件<br>基本配對查詢<br>贈 1 份完整判讀</p><a class="btn" href="#/trial" onclick="go('trial')">開始試用</a></div>
 <div class="card"><h3>單縣市版</h3><div class="price">NT$299<small>／月・年繳 NT$3,600</small></div><p>自選 1 個縣市全品類<br>新案/降價/停拍通知<br>風險紅旗＋總成本試算<br>收藏與拍賣日提醒</p><a class="btn" href="#/trial" onclick="go('trial')">選單縣市版</a></div>
-<div class="card hot"><span class="tag">最受歡迎</span><h3>全國標準版</h3><div class="price">NT$499<small>／月・年繳 NT$4,990</small></div><p>全國不限縣市全品類<br>全部配對推播<br>紅旗＋總成本＋拍次追蹤<br>訂閱送電子書</p><a class="btn" href="#/trial" onclick="go('trial')">選標準版</a></div>
-<div class="card"><h3>全國專業版</h3><div class="price">NT$999<small>／月・年繳 NT$9,990</small></div><p>標準版全部功能<br>AI 判讀每月 5 份<br>土地工程深度模組<br>拍定結果與折數分析</p><a class="btn" href="#/trial" onclick="go('trial')">選專業版</a></div>
+<div class="card hot"><span class="tag">最受歡迎</span><h3>全國標準版</h3><div class="price">NT$499<small>／月・年繳 NT$4,990</small></div><p>全國不限縣市全品類<br>全部配對推播<br>紅旗＋總成本＋18 項判讀面板<br>拍次追蹤<br>訂閱送電子書</p><a class="btn" href="#/trial" onclick="go('trial')">選標準版</a></div>
+<div class="card"><h3>全國專業版</h3><div class="price">NT$999<small>／月・年繳 NT$9,990</small></div><p>標準版全部功能<br>AI 判讀每月 5 份<br>18 項全開＋人工判讀申請每月 3 件<br>土地工程深度模組<br>拍定結果與折數分析</p><a class="btn" href="#/trial" onclick="go('trial')">選專業版</a></div>
 <div class="card"><h3>雙雷達組合</h3><div class="price">NT$1,299<small>／月起</small></div><p>法拍雷達＋投標雷達<br>共用帳號一次訂閱</p><a class="btn" href="#/trial" onclick="go('trial')">選組合包</a></div>
 <div class="card"><h3>單件判讀</h3><div class="price">NT$399<small>／件</small></div><p>不訂閱也能買<br>單案風險＋總成本報告<br>1 個工作天交付</p><a class="btn" href="#/trial" onclick="go('trial')">買單件判讀</a></div>
 </div>
@@ -108,6 +113,8 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <tr><td>單縣市價格</td><td class="yes">NT$299/月・3,600/年</td><td>約 NT$5,000–9,000／年</td><td>免費但無通知</td></tr>
 <tr><td>全國不限縣市</td><td class="yes">NT$499／月起</td><td>逐縣市疊加</td><td class="yes">✓</td></tr>
 <tr><td>風險紅旗＋總成本試算</td><td class="yes">✓</td><td>資料呈現為主</td><td class="no">—</td></tr>
+<tr><td>18 項判讀面板（實價/地籍/降價比等）</td><td class="yes">✓ 每案判讀區</td><td>VIP 付費內容</td><td class="no">—</td></tr>
+<tr><td>謄本／平面圖／產權人工判讀</td><td class="yes">專業版含每月申請額度</td><td>另行收費</td><td class="no">—</td></tr>
 <tr><td>土地工程模組</td><td class="yes">✓ 恒典獨有</td><td class="no">—</td><td class="no">—</td></tr>
 </table></div>
 </div></section></div>
@@ -127,6 +134,14 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <h3 id="mapTitle" style="margin-top:0">土地位置</h3><div id="mapBody"></div>
 <p class="mapattr">底圖：內政部國土測繪中心「臺灣通用電子地圖」WMTS 開放服務（免申請介接）。地籍圖與地號座標 API 依國土測繪圖資服務雲規定僅供政府機關、國營機構及學術單位申請，本站不繞過申請取得；無座標案件請用下方國土測繪圖資服務雲地號定位查正確位置。座標僅供找大概位置，不代表界址，實際以地政事務所地籍圖謄本與現場為準；街景拍到的不保證就是標的。</p>
 </div></div>
+<div id="manModal" style="display:none;position:fixed;inset:0;background:#000a;z-index:50;padding:18px"><div class="mapbox">
+<button class="btn ghost" style="float:right;color:#b45f12;border-color:#e8963c" onclick="closeMan()">關閉 ✕</button>
+<h3 style="margin-top:0">人工判讀申請</h3><p class="sub">謄本、平面圖、產權查封、全棟地址謄本、幾房隔局、土地漲價額、得標人背景等需人工向地政／官方系統查核（謄本規費另計，申請前先報價確認）。專業版每月含 3 件，其餘單件判讀 NT$399 起。</p>
+<form id="manForm"><label>案件</label><input id="mCase" readonly>
+<label>申請項目</label><select id="mItem"><option>謄本坪數＋產權查封</option><option>平面圖／建物測量成果</option><option>全棟地址謄本</option><option>幾房隔局／屋況判讀</option><option>土地漲價額（公告現值歷年）</option><option>拍賣紀錄／是否拍賣過歷史</option><option>得標人背景（公開拍定結果）</option><option>實價成交紀錄彙整</option><option>其他</option></select>
+<label>姓名／公司</label><input id="mName" required><label>Email</label><input id="mEmail" type="email" required>
+<label>電話／LINE ID</label><input id="mContact"><label>備註</label><input id="mNote" placeholder="例：開標日前要">
+<p><button class="btn" type="submit">送出人工判讀申請</button></p><p id="mMsg"></p></form></div></div>
 <footer><div class="wrap">
 <p>法拍雷達資料來源：司法院、法務部行政執行署、財政部國有財產署等官方公開公告；地圖底圖為內政部國土測繪中心臺灣通用電子地圖 WMTS 開放服務，以官方公告為準。本平台為資訊與判讀服務，不代標、不經手保證金與投標金、不保證得標或獲利；複雜案件建議洽律師／地政士。</p>
 <p><a href="https://jack224-1021.github.io/hengdian-tender/">投標雷達</a>・<a href="https://jack224-1021.github.io/hengdian-culture/">恒典文化購書</a>・客服 LINE @144hombm</p>
@@ -146,10 +161,47 @@ if(c.deliver==='點交')f.push(['g','點交']);if(c.deliver==='不點交')f.push
 if(/持分|應有部分/.test(t))f.push(['r','持分']);if(/道路用地/.test(t))f.push(['r','道路用地']);
 if(/農地|農業/.test(t))f.push(['y','農地資格']);if(/未辦保存|未保存/.test(t))f.push(['y','未辦保存登記']);
 if(c.type==='動產')f.push(['y','查欠稅/搬運']);return f}
+
+function parseArea(c){const m=(c.note||'').match(/面積[：:]?\s*([\d,、\.\s]+?)\s*平方公尺/);if(!m)return null;const v=m[1].split('、').map(x=>parseFloat(x.replace(/,/g,''))).filter(isFinite);return v.length?v.reduce((a,b)=>a+b,0):null}
+function parseZone(c){const m=(c.note||'').match(/使用分區[：:]?\s*([^。；;]+)/);return m?m[1].trim():''}
+const BCR={'住宅區':'建蔽率上限常見 50–60%','商業區':'建蔽率上限常見 70–80%','工業區':'建蔽率上限常見 60–70%','農業區':'農舍建蔽率上限常見 10%','保護區':'原則禁建，例外嚴格'};
+function bcr(z){for(const k in BCR)if(z.includes(k))return BCR[k];return '依都市計畫／非都管制查核'}
+function panel18(c,i){const area=parseArea(c),ping=area?area/3.305785:null,p=+c.priceWan||0,perPing=ping&&p?p/ping:null,zone=parseZone(c);
+const dup=CASES.filter(x=>landQuery(x)===landQuery(c)).length;
+const realUrl='https://lvr.land.moi.gov.tw/',nlsc='https://maps.nlsc.gov.tw/';
+const it=(name,st,txt)=>'<div><b>'+name+'</b><span class="st '+st[0]+'">'+st[1]+'</span><br>'+txt+'</div>';
+const OK=['ok','已提供'],EST=['est','公開估算'],MAN=['man','人工申請'];
+return '<h4 style="margin:14px 0 4px">十八項判讀功能</h4><p style="font-size:13px;color:#7a6753">分級：已提供＝公告/公開資料直接呈現；公開估算＝公開資料推算僅供參考；人工申請＝需謄本或人工查核，不造假。</p><div class="f18">'
++it('1 VIP內容',OK,'本面板即 VIP 判讀內容，專業版全開＋人工額度')
++it('2 是否拍賣過',EST,'本批公告同地號出現 '+dup+' 次；國產署標售無拍次，歷史拍賣需人工查')
++it('3 謄本坪數',ping?EST:MAN,ping?('公告面積 '+area.toLocaleString()+'㎡ ≈ '+ping.toFixed(2)+' 坪（謄本為準）'):'公告未載面積，申請謄本確認')
++it('4 實價行情',EST,(perPing?'底價約 NT$'+perPing.toFixed(1)+'萬/坪；':'')+'<a target="_blank" rel="noopener" href="'+realUrl+'">實價登錄查詢 ›</a>')
++it('5 平面圖',MAN,c.type==='房屋'?'建物測量成果圖需申請謄本':'土地以地籍圖為準，人工申請')
++it('6 產權查封',MAN,(/持分|優先|共有人/.test(c.note||'')?'公告已揭露持分/優先承買等權利事項；':'')+'查封/抵押需謄本人工查核')
++it('7 行情通',EST,'實價登錄＋底價每坪對照，<a target="_blank" rel="noopener" href="'+realUrl+'">開行情查詢 ›</a>')
++it('8 地籍圖資',OK,'<a target="_blank" rel="noopener" href="'+nlsc+'">國土測繪圖資服務雲 ›</a> 地號定位套疊地籍圖')
++it('9 土地漲價額',MAN,'需歷年公告現值計算，人工申請')
++it('10 降價比99%',EST,'門檻判讀：底價≈市價99% 幾乎沒折價，輸入市價試算見下')
++it('11 降價比100%',EST,'門檻判讀：底價＝市價100% 無價差，靠總成本控管')
++it('12 降價比131%',EST,'門檻判讀：底價達市價131% 屬溢價警戒，先查行情再投')
++it('13 拍賣紀錄',EST,'本案：'+esc(c.caseNo||c.round||'官方公告')+'・開標 '+esc(c.date||'依公告')+'；歷史紀錄人工彙整')
++it('14 全棟地址謄本',MAN,c.type==='房屋'?'整棟謄本人工申請':'土地案不適用，房屋案可申請')
++it('15 幾房隔局',c.type==='房屋'?MAN:OK,c.type==='房屋'?'格局需平面圖/現勘人工判讀':'土地案不適用')
++it('16 類建蔽率',EST,(zone?esc(zone)+'：':'')+bcr(zone)+'（依當地自治條例為準）')
++it('17 得標人背景',MAN,'拍定後以公開結果為準，人工彙整，不查個資')
++it('18 實價成交紀錄',EST,'<a target="_blank" rel="noopener" href="'+realUrl+'">實價登錄成交查詢 ›</a> 深度彙整可人工申請')
++'</div><p style="margin-top:10px">降價比試算：市價每坪 <input id="mv'+i+'" type="number" step="0.1" placeholder="萬/坪" style="width:110px;padding:7px"> <button class="btn" style="padding:8px 14px" onclick="disc('+i+','+(perPing?perPing.toFixed(3):0)+')">算降價比</button> <span id="dv'+i+'"></span></p>'
++'<p><button class="btn" onclick="openMan('+i+')">申請人工判讀（謄本/平面圖/產權等）</button></p>'}
+function disc(i,perPing){const mv=+document.getElementById('mv'+i).value,o=document.getElementById('dv'+i);
+if(!perPing){o.textContent='本案無面積無法算每坪，請申請人工判讀。';return}
+if(!mv){o.textContent='請輸入附近實價每坪（萬元）。';return}
+const r=perPing/mv*100;o.innerHTML='底價約市價 <b>'+r.toFixed(0)+'%</b>，'+(r<80?'折價明顯，查風險後可積極':r<99?'有折價空間':r<=100?'幾乎無折價':r<131?'高於市價，謹慎':'達131%溢價警戒，不建議追價')}
+function openMan(i){const c=window._shown[i];document.getElementById('mCase').value=c.title+'（'+(c.caseNo||'')+'）';document.getElementById('manModal').style.display='block'}
+function closeMan(){document.getElementById('manModal').style.display='none'}
 function render(list){window._shown=list;const box=document.getElementById('cases');
 if(!CASES.length){box.innerHTML='<div class="empty" style="grid-column:1/-1"><h3>官方公告資料管線建置中</h3><p>正式資料每日自國產署開放資料與司法院公告更新；更新完成前，請先用下方官方入口查詢，或登記試用，新案上線即通知。</p><p><a class="btn" href="#/trial" onclick="go(\'trial\')">登記試用，新案通知我</a></p></div>';
 document.getElementById('matchInfo').textContent='目前尚無已串接案件';return}
-box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card case"><h3>'+esc(c.title)+'</h3><p class="meta">'+esc(c.type)+'・'+esc(c.county)+'・'+esc(c.round||'標售')+'・開標：'+esc(c.date||'依公告')+'<br>來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+'</p><div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div><p>'+flags(c).map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</p><button class="btn" onclick="toggle('+i+')">本案判讀＋總成本</button> '+(c.url?'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文</a>':'')+'<div class="mapbtns"><button class="btn" onclick="openMap('+i+')">🗺 土地位置地圖</button><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景</a></div>'+'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p></div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
+box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card case"><h3>'+esc(c.title)+'</h3><p class="meta">'+esc(c.type)+'・'+esc(c.county)+'・'+esc(c.round||'標售')+'・開標：'+esc(c.date||'依公告')+'<br>來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+'</p><div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div><p>'+flags(c).map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</p><button class="btn" onclick="toggle('+i+')">本案判讀＋總成本</button> '+(c.url?'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文</a>':'')+'<div class="mapbtns"><button class="btn" onclick="openMap('+i+')">🗺 土地位置地圖</button><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景</a></div>'+'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p>'+panel18(c,i)+'</div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
 document.getElementById('matchInfo').textContent='配對到 '+list.length+' 件（官方公告）';}
 
 function landQuery(c){return c.landQuery||String(c.title||'').split('、')[0].replace(/等\d+筆$/,'')}
@@ -188,6 +240,10 @@ document.getElementById('trialForm').addEventListener('submit',async e=>{e.preve
 const v=id=>document.getElementById(id).value;
 try{const r=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達登記-'+v('plan')+'-'+v('name'),方案:v('plan'),縣市:v('county'),姓名公司:v('name'),Email:v('email'),聯絡:v('contact'),需求:v('want')})});
 msg.textContent=r.ok?'✅ 登記成功，銷售部將聯繫您開通。':'送出失敗，請加 LINE @144hombm 聯繫。'}catch(_){msg.textContent='送出失敗，請加 LINE @144hombm 聯繫。'}});
+document.getElementById('manForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('mMsg');msg.textContent='送出中…';
+const v=id=>document.getElementById(id).value;
+try{const r=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達人工判讀申請-'+v('mItem'),案件:v('mCase'),項目:v('mItem'),姓名公司:v('mName'),Email:v('mEmail'),聯絡:v('mContact'),備註:v('mNote')})});
+msg.textContent=r.ok?'✅ 申請已送出，銷售部將先報價確認規費與時程。':'送出失敗，請加 LINE @144hombm 聯繫。'}catch(_){msg.textContent='送出失敗，請加 LINE @144hombm 聯繫。'}});
 fromHash();loadCases();calc();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
