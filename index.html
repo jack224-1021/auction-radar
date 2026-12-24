@@ -40,13 +40,17 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 .f18 b{display:block;font-size:14px}.st{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
 .st.ok{background:#dff2e5;color:#1a7f4b}.st.est{background:#fdf0d5;color:#8a5a00}.st.man{background:#fde3e0;color:#b3261e}
 .f18 a{color:#b45f12;font-weight:700}.mapattr{font-size:12px;color:#7a6753;margin-top:6px}
+.profit{background:#fff7e8;border:2px solid #e8963c;border-radius:14px;padding:14px;margin:12px 0}
+.profit .big{font-size:26px;font-weight:800}.profit.good{border-color:#1a7f4b;background:#eef8f1}.profit.bad{border-color:#b3261e;background:#fdf0ef}
+.profit input{width:110px;padding:8px}.profit table{background:transparent}.profit td{padding:5px 8px;border-bottom:1px solid #00000014}
+.ground{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 18px #0001;margin-bottom:16px}
 @media(max-width:640px){#tileMap{height:320px}{.hero h2{font-size:29px}.brand h1{font-size:26px}nav.tabs button{padding:8px 13px;font-size:14px}}
 </style></head><body>
 <div id="adminBar">最高權限測試模式：全方案全解鎖 <button onclick="exitAdmin()">退出</button></div>
 <header class="hero"><div class="wrap">
 <div class="brand"><img src="logo.png" alt="法拍雷達 LOGO" width="58" height="58"><div><h1>法拍雷達</h1><small>AUCTION RADAR・土地・房屋・動產</small></div></div>
-<h2>土地、法拍屋、動產<br>一個平台<b>全盯住</b>，還幫你判讀風險</h2>
-<p>整合司法院、行政執行署、國產署官方公告。不只通知你有案，還告訴你點不點交、風險在哪、總共要準備多少現金。單縣市年費只要 NT$3,600，比老牌法拍資訊商便宜。</p>
+<h2>先算利潤，再決定投不投<br>底價 vs 附近實價，<b>預估獲利先給你</b></h2>
+<p>整合司法院、行政執行署、國產署官方公告。每案先給結論：輸入附近實價每坪，立刻算預估獲利、報酬率與出價上限；標的在哪看地圖街景，地上物怎麼排除有專區，總共要準備多少現金一次算清。單縣市年費只要 NT$3,600，比老牌法拍資訊商便宜。</p>
 <span class="pill">全品類：土地＋房屋＋動產</span><span class="pill">單縣市版 NT$299/月</span><span class="pill">全國版 NT$499/月</span><span class="pill">專業版 NT$999/月</span><span class="pill">風險紅旗</span><span class="pill">總成本試算</span>
 <p style="margin-top:20px"><a class="btn" href="#/trial" onclick="go('trial')">免費試用 7 天</a> <a class="btn ghost" href="#/pricing" onclick="go('pricing')">看方案價格</a></p>
 <p style="font-size:14px">📱 手機加入主畫面即可像 APP 使用（iPhone：Safari 分享→加入主畫面；Android：瀏覽器選單→安裝應用程式）</p>
@@ -61,12 +65,14 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <main>
 <div class="page" id="page-cases"><section><div class="wrap">
 <h2 class="sec">官方公告案件配對</h2>
-<p class="sub" id="dataInfo">資料載入中…</p>
+<p class="sub" id="dataInfo">資料載入中…</p><p class="sub">👉 用法：先查附近實價每坪填入下方欄位，全部案件立刻顯示預估獲利並可依獲利排序；沒填時先看「底價每坪」找便宜貨。</p>
 <div class="filters">
 <select id="fCounty"><option value="">全部縣市</option></select>
 <select id="fType"><option value="">全部品類</option><option>土地</option><option>房屋</option><option>動產</option></select>
 <select id="fPrice"><option value="0">底價不限</option><option value="100">100萬以下</option><option value="500">500萬以下</option><option value="1000">1,000萬以下</option><option value="3000">3,000萬以下</option></select>
 <select id="fDeliver"><option value="">點交不限</option><option value="點交">只要點交</option><option value="不點交">不點交（高手區）</option></select>
+<select id="fSort"><option value="date">排序：開標日近→遠</option><option value="profit">排序：預估獲利高→低</option><option value="perping">排序：底價每坪低→高（利潤潛力）</option><option value="price">排序：底價低→高</option><option value="ping">排序：坪數大→小</option></select>
+<input id="fMv" type="number" step="0.1" min="0" placeholder="附近實價 萬/坪（填了算獲利）" style="width:210px">
 <input id="fKw" placeholder="關鍵字：路段、地段、案號" style="flex:1;min-width:180px">
 <button class="btn" onclick="filterCases()">開始配對</button></div>
 <p id="matchInfo" class="sub"></p><div class="grid" id="cases"></div>
@@ -88,6 +94,25 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <label>修繕／搬遷／搬運預留（萬元）</label><input id="cFix" type="number" value="30" min="0">
 <p><button class="btn" onclick="calc()">計算總成本</button></p>
 </div><div class="result" id="calcOut">按「計算總成本」看結果。</div></div>
+<h2 class="sec" style="margin-top:36px">地上物／占用排除專區（合法途徑）</h2>
+<p class="sub">結論先行：點交案法院幫你排除占有；不點交與國產署「地上物自理」案，要自己走協商或訴訟，費用與時程先算進出價上限。切勿自行換鎖、斷水斷電、搬走他人物品，可能涉刑事與民事責任。</p>
+<div class="ground"><h3>① 點交（法院拍賣）— 最省事</h3>
+<p><b>方法：</b>付清價金領權利移轉證書後，向執行法院聲請點交；債務人占有或查封後第三人占有者，法院解除占有點交，必要時請警察協助。</p>
+<p><b>法源：</b>強制執行法第99條（點交）、第98條（領證取得所有權）、第77條（查封筆錄載明現況）。</p>
+<p><b>時程／費用：</b>約1–3個月（法院排程）；執行費、規費數千至數萬元，遺留物保管／清運另計。</p>
+<p><b>風險：</b>公告點交但現況已變、遺留物處理、復占需再次聲請點交。</p></div>
+<div class="ground"><h3>② 不點交／第三人占用（租賃、借住、假租約）</h3>
+<p><b>方法：</b>先查公告、查封筆錄、占有人權源與租約成立時間（抵押權設定前後、查封前後）；先書面協商搬遷補償並公證／調解；不成，訴請遷讓房屋＋相當租金之不當得利，判決確定後聲請強制執行。</p>
+<p><b>法源：</b>民法第767條（所有物返還／排除妨害）、第179條（不當得利）、第425條（買賣不破租賃）、第866條（抵押後租賃影響抵押權時法院得除去）；強制執行法第98條（租賃等權利原則隨拍賣移轉）。</p>
+<p><b>時程／費用：</b>協商1–3個月；訴訟一審約6–18個月，律師費約NT$8–25萬、裁判費依標的價額、執行與搬運另計；搬遷補償常見數萬至數十萬元，務必白紙黑字約定點交完成才付款。</p>
+<p><b>風險：</b>合法租約未到期買方須承受、假租約舉證、占有人身分不明、時間成本吃掉價差——出價先扣排除費用與持有成本。</p></div>
+<div class="ground"><h3>③ 國產署標售「地上物自理／他人占建」</h3>
+<p><b>方法：</b>書面按現狀點交、地上物概由得標人自理：先現勘拍照、查地上建物有無保存登記與所有權人；協商拆遷補償或購買地上物；不成，訴請拆屋還地＋占用補償金；樹木、現行路、墓地等另依主管機關規定處理。</p>
+<p><b>法源：</b>民法第767條、第179條；土地法第104條（地上權人／承租人優先購買權）、民法第425條之1、第426條之2（優先承買相關）；共有人優先承購權見土地法第34條之1。</p>
+<p><b>時程／費用：</b>協商1–6個月；拆屋還地訴訟約1–2年，律師費約NT$10–30萬＋拆除清運費（鐵皮棚架數萬、磚造平房十餘萬起，依面積結構）；占用補償金可請求但回收不保證。</p>
+<p><b>風險：</b>優先承購權人主張買回、地上物所有權人訴請確認優先購買權（公告常載明得撤銷買賣退還價金）、珍貴樹木／現行路不能任意移除。</p></div>
+<div class="ground"><h3>④ 投標前檢查清單（每案必做）</h3>
+<p>□ 公告原文點交狀態與備註 □ 查封筆錄現況 □ 謄本（所有權／他項權利／查封） □ 現場看占用與地上物拍照 □ 優先承購權人 □ 排除費用與時程算進出價上限 □ 複雜案先問律師／地政士再投</p></div>
 <h2 class="sec" style="margin-top:36px">風險紅旗判讀</h2>
 <div class="grid">
 <div class="card"><h3><span class="flag r">紅旗</span> 先停看</h3><p>不點交且占用不明、持分＋優先承買權、道路用地、農地資格不符、未辦保存登記、查封筆錄與現況不符。</p></div>
@@ -168,14 +193,14 @@ const BCR={'住宅區':'建蔽率上限常見 50–60%','商業區':'建蔽率�
 function bcr(z){for(const k in BCR)if(z.includes(k))return BCR[k];return '依都市計畫／非都管制查核'}
 function panel18(c,i){const area=parseArea(c),ping=area?area/3.305785:null,p=+c.priceWan||0,perPing=ping&&p?p/ping:null,zone=parseZone(c);
 const dup=CASES.filter(x=>landQuery(x)===landQuery(c)).length;
-const realUrl='https://lvr.land.moi.gov.tw/',nlsc='https://maps.nlsc.gov.tw/';
+const realUrl='https://lvr.land.moi.gov.tw/',nlsc='https://maps.nlsc.gov.tw/',seg=segmentOf(c);
 const it=(name,st,txt)=>'<div><b>'+name+'</b><span class="st '+st[0]+'">'+st[1]+'</span><br>'+txt+'</div>';
 const OK=['ok','已提供'],EST=['est','公開估算'],MAN=['man','人工申請'];
 return '<h4 style="margin:14px 0 4px">十八項判讀功能</h4><p style="font-size:13px;color:#7a6753">分級：已提供＝公告/公開資料直接呈現；公開估算＝公開資料推算僅供參考；人工申請＝需謄本或人工查核，不造假。</p><div class="f18">'
 +it('1 VIP內容',OK,'本面板即 VIP 判讀內容，專業版全開＋人工額度')
 +it('2 是否拍賣過',EST,'本批公告同地號出現 '+dup+' 次；國產署標售無拍次，歷史拍賣需人工查')
 +it('3 謄本坪數',ping?EST:MAN,ping?('公告面積 '+area.toLocaleString()+'㎡ ≈ '+ping.toFixed(2)+' 坪（謄本為準）'):'公告未載面積，申請謄本確認')
-+it('4 實價行情',EST,(perPing?'底價約 NT$'+perPing.toFixed(1)+'萬/坪；':'')+'<a target="_blank" rel="noopener" href="'+realUrl+'">實價登錄查詢 ›</a>')
++it('4 實價行情',EST,(perPing?'底價約 NT$'+perPing.toFixed(1)+'萬/坪；':'')+'<a target="_blank" rel="noopener" href="'+realUrl+'">實價登錄查「'+esc(seg)+'」 ›</a>（選土地→地段名稱貼上）')
 +it('5 平面圖',MAN,c.type==='房屋'?'建物測量成果圖需申請謄本':'土地以地籍圖為準，人工申請')
 +it('6 產權查封',MAN,(/持分|優先|共有人/.test(c.note||'')?'公告已揭露持分/優先承買等權利事項；':'')+'查封/抵押需謄本人工查核')
 +it('7 行情通',EST,'實價登錄＋底價每坪對照，<a target="_blank" rel="noopener" href="'+realUrl+'">開行情查詢 ›</a>')
@@ -198,11 +223,55 @@ if(!mv){o.textContent='請輸入附近實價每坪（萬元）。';return}
 const r=perPing/mv*100;o.innerHTML='底價約市價 <b>'+r.toFixed(0)+'%</b>，'+(r<80?'折價明顯，查風險後可積極':r<99?'有折價空間':r<=100?'幾乎無折價':r<131?'高於市價，謹慎':'達131%溢價警戒，不建議追價')}
 function openMan(i){const c=window._shown[i];document.getElementById('mCase').value=c.title+'（'+(c.caseNo||'')+'）';document.getElementById('manModal').style.display='block'}
 function closeMan(){document.getElementById('manModal').style.display='none'}
+
+function pingOf(c){const a=parseArea(c);return a?a/3.305785:null}
+function perPingOf(c){const pg=pingOf(c),p=+c.priceWan||0;return pg&&p?p/pg:null}
+function segmentOf(c){const t=landQuery(c);const m=t.match(/^(.*?[鄉鎮市區].*?段)/);return m?m[1]:t}
+function lvrUrl(c){return 'https://lvr.land.moi.gov.tw/'}
+function removalEst(c){const t=c.note||'';
+if(/占建|占用|他人.*建|不點交/.test(t)||c.deliver==='不點交')return 30;
+if(/地上物.*自理|棚架|平房|鐵皮/.test(t))return 10;
+if(/雜草|泥土|果樹|樹木/.test(t))return 3;return 5}
+function profitCalc(c,mv,removal){const pg=pingOf(c),price=+c.priceWan||0;
+if(!pg||!mv)return null;const market=mv*pg,tax=price*0.06,extra=tax+(removal??removalEst(c));
+const profit=market-price-extra,invest=price+extra,roi=invest?profit/invest*100:0;
+return{pg,market,price,tax,extra,profit,roi,ratio:market?price/market*100:0,
+cap85:market*0.85-extra,cap80:market*0.80-extra,cap90:market*0.90-extra}}
+function profitBox(c,i){const pg=pingOf(c),pp=perPingOf(c),gmv=+document.getElementById('fMv').value||0;
+const seg=segmentOf(c);
+let head='<div class="profit" id="pb'+i+'"><b>💰 先看利潤</b> '+(pg?('・'+pg.toFixed(1)+'坪・底價 NT$'+pp.toFixed(1)+'萬/坪'):'・公告未載面積，利潤需人工判讀')
++'<br>附近實價 <input id="pmv'+i+'" type="number" step="0.1" min="0" placeholder="萬/坪" value="'+(gmv||'')+'"> 萬/坪'
++' 排除/整理預留 <input id="prm'+i+'" type="number" step="1" min="0" value="'+removalEst(c)+'"> 萬'
++' <button class="btn" style="padding:8px 14px" onclick="showProfit('+i+')">算預估獲利</button>'
++' <a target="_blank" rel="noopener" href="'+lvrUrl(c)+'">查附近實價登錄 ›</a>'
++' <button class="btn ghost" style="padding:7px 12px;color:#b45f12;border-color:#e8963c" onclick="copySeg(\''+esc(seg).replace(/'/g,'')+'\')">複製地段：'+esc(seg)+'</button>'
++'<div style="font-size:13px;color:#7a6753">實價查詢：開連結→選「土地」→縣市/鄉鎮市區→地段名稱貼上「'+esc(seg)+'」→看近一年單價（萬/坪）填回來。</div>'
++'<div id="pr'+i+'"></div></div>';return head}
+function copySeg(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert('已複製地段：'+t+'，貼到實價登錄「地段名稱」查詢')}
+function showProfit(i){const c=window._shown[i],mv=+document.getElementById('pmv'+i).value,rm=+document.getElementById('prm'+i).value;
+const o=document.getElementById('pr'+i),box=document.getElementById('pb'+i),r=profitCalc(c,mv,rm);
+if(!r){o.innerHTML='<b>請先填附近實價每坪</b>（查上方實價登錄），或本案無面積需人工判讀。';return}
+const verdict=r.profit<=0?'🔴 以底價買已無利潤，不建議追價':r.roi>=30?'🟢 利潤好，查清風險可積極投':r.roi>=15?'🟡 利潤普通，守住出價上限':'🟠 利潤薄，排除費用一超支就虧';
+box.classList.toggle('good',r.roi>=15);box.classList.toggle('bad',r.profit<=0);
+o.innerHTML='<div class="big">'+verdict+'</div>'
++'<table><tr><td>市價估值（實價'+mv+'萬/坪 × '+r.pg.toFixed(1)+'坪）</td><td><b>NT$'+r.market.toFixed(0)+'萬</b></td></tr>'
++'<tr><td>底價（占市價 '+r.ratio.toFixed(0)+'%）</td><td>NT$'+r.price.toLocaleString()+'萬</td></tr>'
++'<tr><td>總成本（底價外：稅費規費6% '+r.tax.toFixed(0)+'萬＋排除/整理 '+rm+'萬）</td><td>NT$'+r.extra.toFixed(0)+'萬</td></tr>'
++'<tr><td><b>預估獲利（市價－底價－總成本）</b></td><td><b>NT$'+r.profit.toFixed(0)+'萬</b></td></tr>'
++'<tr><td>預估報酬率（獲利÷投入）</td><td><b>'+r.roi.toFixed(0)+'%</b></td></tr>'
++'<tr><td><b>出價上限建議</b>（市價×85%－總成本；保守80%／積極90%）</td><td><b>NT$'+r.cap85.toFixed(0)+'萬</b>（'+r.cap80.toFixed(0)+'／'+r.cap90.toFixed(0)+'萬）</td></tr></table>'
++'<small>估算假設：實價為你填的附近行情、稅費6%、排除預留如上；實際市價、稅費、排除費用以現勘與公告為準，不保證獲利。超過出價上限就停，不要追價。</small>'}
+function groundNote(c){const t=c.note||'';let kind,txt;
+if(c.deliver==='不點交'){kind='不點交／占用';txt='法院不協助排除：查占有人權源→協商搬遷補償→民法767遷讓訴訟＋179不當得利。時程6–18個月、律師費約8–25萬，先扣進出價上限。'}
+else if(/占建|占用/.test(t)){kind='他人占建（地上物自理）';txt='協商拆遷補償或買地上物→不成訴請拆屋還地（民法767）＋占用補償金（179）。時程1–2年、律師費約10–30萬＋拆除清運。注意優先承購權。'}
+else if(/地上物.*自理|棚架|平房|鐵皮/.test(t)){kind='地上物自理';txt='書面現狀點交：現勘確認地上物所有權人，協商拆除或訴訟拆屋還地；樹木/現行路依主管機關規定。排除預留已計入上方獲利試算，可自行調整。'}
+else{kind='點交／現況單純';txt='法院拍賣案領證後聲請點交（強制執行法99條）；國產署案書面現狀點交。仍須現勘核對公告與現況。'}
+return '<p><b>🏚 地上物排除（'+kind+'）：</b>'+txt+' <a href="#/tools" onclick="go(\'tools\')">看排除專區：方法/時程/費用/法源 ›</a></p>'}
 function render(list){window._shown=list;const box=document.getElementById('cases');
 if(!CASES.length){box.innerHTML='<div class="empty" style="grid-column:1/-1"><h3>官方公告資料管線建置中</h3><p>正式資料每日自國產署開放資料與司法院公告更新；更新完成前，請先用下方官方入口查詢，或登記試用，新案上線即通知。</p><p><a class="btn" href="#/trial" onclick="go(\'trial\')">登記試用，新案通知我</a></p></div>';
 document.getElementById('matchInfo').textContent='目前尚無已串接案件';return}
-box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card case"><h3>'+esc(c.title)+'</h3><p class="meta">'+esc(c.type)+'・'+esc(c.county)+'・'+esc(c.round||'標售')+'・開標：'+esc(c.date||'依公告')+'<br>來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+'</p><div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div><p>'+flags(c).map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</p><button class="btn" onclick="toggle('+i+')">本案判讀＋總成本</button> '+(c.url?'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文</a>':'')+'<div class="mapbtns"><button class="btn" onclick="openMap('+i+')">🗺 土地位置地圖</button><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景</a></div>'+'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p>'+panel18(c,i)+'</div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
-document.getElementById('matchInfo').textContent='配對到 '+list.length+' 件（官方公告）';}
+box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card case"><h3>'+esc(c.title)+'</h3><p class="meta">'+esc(c.type)+'・'+esc(c.county)+'・'+esc(c.round||'標售')+'・開標：'+esc(c.date||'依公告')+'<br>來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+'</p><div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div><p>'+flags(c).map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</p><button class="btn" onclick="toggle('+i+')">本案判讀＋總成本</button> '+(c.url?'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文</a>':'')+profitBox(c,i)+'<div class="mapbtns"><button class="btn" onclick="openMap('+i+')">🗺 標的位置地圖（紅針）</button><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景看現況</a><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">📍 Google地圖導航</a></div><p class="meta">地號：'+esc(landQuery(c))+(hasCoord(c)?'・座標已定位':'・尚無座標，點地圖看地號查詢教學')+'</p>'+'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p>'+groundNote(c)+panel18(c,i)+'</div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
+document.getElementById('matchInfo').textContent='配對到 '+list.length+' 件（官方公告）';const gmv=+document.getElementById('fMv').value||0;if(gmv)list.forEach((c,i)=>showProfit(i));}
 
 function landQuery(c){return c.landQuery||String(c.title||'').split('、')[0].replace(/等\d+筆$/,'')}
 function hasCoord(c){return isFinite(+c.lat)&&isFinite(+c.lng)&&+c.lat>20&&+c.lat<27&&+c.lng>118&&+c.lng<123}
@@ -221,8 +290,18 @@ b.innerHTML='<div id="tileMap">'+imgs+'<div class="pin">📍</div></div><p>座�
 function closeMap(){document.getElementById('mapModal').classList.remove('open')}
 document.getElementById('mapModal').addEventListener('click',e=>{if(e.target.id==='mapModal')closeMap()});
 function toggle(i){document.getElementById('d'+i).classList.toggle('open')}
-function filterCases(){const co=sel.value,ty=document.getElementById('fType').value,pr=+document.getElementById('fPrice').value,de=document.getElementById('fDeliver').value,kw=document.getElementById('fKw').value.trim();
-render(CASES.filter(c=>(!co||c.county===co)&&(!ty||c.type===ty)&&(!pr||(+c.priceWan||0)<=pr)&&(!de||c.deliver===de)&&(!kw||(c.title+' '+(c.caseNo||'')).includes(kw))))}
+function filterCases(){const co=sel.value,ty=document.getElementById('fType').value,pr=+document.getElementById('fPrice').value,de=document.getElementById('fDeliver').value,kw=document.getElementById('fKw').value.trim(),sort=document.getElementById('fSort').value,mv=+document.getElementById('fMv').value||0;
+let list=CASES.filter(c=>(!co||c.county===co)&&(!ty||c.type===ty)&&(!pr||(+c.priceWan||0)<=pr)&&(!de||c.deliver===de)&&(!kw||(c.title+' '+(c.caseNo||'')).includes(kw)));
+const big=1e18;
+if(sort==='profit'){if(mv)list.sort((a,b)=>((profitCalc(b,mv)||{profit:-big}).profit)-((profitCalc(a,mv)||{profit:-big}).profit));
+else list.sort((a,b)=>(perPingOf(a)??big)-(perPingOf(b)??big));}
+else if(sort==='perping')list.sort((a,b)=>(perPingOf(a)??big)-(perPingOf(b)??big));
+else if(sort==='price')list.sort((a,b)=>(+a.priceWan||0)-(+b.priceWan||0));
+else if(sort==='ping')list.sort((a,b)=>(pingOf(b)||0)-(pingOf(a)||0));
+else list.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+render(list);
+if(sort==='profit'&&!mv)document.getElementById('matchInfo').textContent+='（未填附近實價，暫依底價每坪低→高排序；填實價後依預估獲利排序）';
+if(sort==='profit'&&mv)document.getElementById('matchInfo').textContent+='（已依預估獲利高→低，實價 '+mv+' 萬/坪）';}
 async function loadCases(){try{const r=await fetch('cases.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
 CASES=Array.isArray(d.cases)?d.cases:[];
 document.getElementById('dataInfo').textContent=CASES.length?('官方公告資料更新：'+(d.updated||'—')+'・共 '+CASES.length+' 件・來源：'+(d.source||'官方公開公告')):'官方公告資料管線建置中，每日自國產署開放資料更新；';
