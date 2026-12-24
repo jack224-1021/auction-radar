@@ -44,6 +44,33 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 .profit .big{font-size:26px;font-weight:800}.profit.good{border-color:#1a7f4b;background:#eef8f1}.profit.bad{border-color:#b3261e;background:#fdf0ef}
 .profit input{width:110px;padding:8px}.profit table{background:transparent}.profit td{padding:5px 8px;border-bottom:1px solid #00000014}
 .ground{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 18px #0001;margin-bottom:16px}
+
+#cases{display:grid;grid-template-columns:1fr;gap:22px;max-width:960px;margin:0 auto}
+.case{padding:28px 30px;line-height:1.75}
+.case h3{font-size:23px;line-height:1.45;margin:0 0 8px;letter-spacing:.2px}
+.case .meta{font-size:15px;line-height:1.7}
+.case-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid #eee2d2;padding-bottom:16px;margin-bottom:16px}
+.case-head .price{font-size:38px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badges .flag{margin:0;padding:4px 12px;font-size:14px;white-space:nowrap}
+.profit{padding:20px 22px;margin:0 0 16px}
+.profit-title{font-size:18px;font-weight:800;margin-bottom:14px;white-space:nowrap}
+.profit3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.pcell{background:#fff;border:1px solid #f0ddc2;border-radius:12px;padding:14px 16px;min-width:0}
+.pcell .lab{font-size:14px;color:#7a6753;white-space:nowrap}
+.pcell .num{font-size:27px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.35}
+.pcell .hint{font-size:13px;color:#7a6753;text-align:right;white-space:nowrap}
+.inputrow{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.inputrow label{margin:0;font-size:14px;white-space:nowrap;display:flex;flex-direction:column;gap:6px}
+.inputrow input{width:100%;margin-top:0;padding:12px;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.inputrow .btn{white-space:nowrap;padding:13px 22px}
+.profit .note{font-size:13.5px;color:#7a6753;margin-top:12px;line-height:1.65}
+.profit table td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+.actions .btn{text-align:center;padding:13px 8px;font-size:16px;white-space:nowrap}
+.official{font-size:14.5px;color:#7a6753}.official a{color:#b45f12;font-weight:700}
+@media(max-width:640px){.case{padding:22px 18px}.case h3{font-size:20px}.case-head .price{font-size:32px;text-align:left}
+.profit3{grid-template-columns:1fr;gap:8px}.pcell{padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center}.pcell .num{font-size:22px}.pcell .hint{grid-column:1/-1;font-size:12.5px}
+.actions{grid-template-columns:1fr 1fr}.inputrow{grid-template-columns:1fr 1fr}.inputrow .btn{grid-column:1/-1}}
 @media(max-width:640px){#tileMap{height:320px}{.hero h2{font-size:29px}.brand h1{font-size:26px}nav.tabs button{padding:8px 13px;font-size:14px}}
 </style></head><body>
 <div id="adminBar">最高權限測試模式：全方案全解鎖 <button onclick="exitAdmin()">退出</button></div>
@@ -239,20 +266,24 @@ return{pg,market,price,tax,extra,profit,roi,ratio:market?price/market*100:0,
 cap85:market*0.85-extra,cap80:market*0.80-extra,cap90:market*0.90-extra}}
 function profitBox(c,i){const pg=pingOf(c),pp=perPingOf(c),gmv=+document.getElementById('fMv').value||0;
 const seg=segmentOf(c);
-let head='<div class="profit" id="pb'+i+'"><b>💰 先看利潤</b> '+(pg?('・'+pg.toFixed(1)+'坪・底價 NT$'+pp.toFixed(1)+'萬/坪'):'・公告未載面積，利潤需人工判讀')
-+'<br>附近實價 <input id="pmv'+i+'" type="number" step="0.1" min="0" placeholder="萬/坪" value="'+(gmv||'')+'"> 萬/坪'
-+' 排除/整理預留 <input id="prm'+i+'" type="number" step="1" min="0" value="'+removalEst(c)+'"> 萬'
-+' <button class="btn" style="padding:8px 14px" onclick="showProfit('+i+')">算預估獲利</button>'
-+' <a target="_blank" rel="noopener" href="'+lvrUrl(c)+'">查附近實價登錄 ›</a>'
-+' <button class="btn ghost" style="padding:7px 12px;color:#b45f12;border-color:#e8963c" onclick="copySeg(\''+esc(seg).replace(/'/g,'')+'\')">複製地段：'+esc(seg)+'</button>'
-+'<div style="font-size:13px;color:#7a6753">實價查詢：開連結→選「土地」→縣市/鄉鎮市區→地段名稱貼上「'+esc(seg)+'」→看近一年單價（萬/坪）填回來。</div>'
-+'<div id="pr'+i+'"></div></div>';return head}
+const cell=(lab,id,num,hint)=>'<div class="pcell"><div class="lab">'+lab+'</div><div class="num" id="'+id+i+'">'+num+'</div><div class="hint">'+hint+'</div></div>';
+return '<div class="profit" id="pb'+i+'"><div class="profit-title">💰 先看利潤'+(pg?'　'+pg.toFixed(1)+' 坪':'')+'</div>'
++'<div class="profit3">'
++cell('預估獲利','pProfit',pp?'NT$'+pp.toFixed(1)+'萬/坪':'—',pp?'底價每坪・填實價算獲利':'公告未載面積')
++cell('預估報酬率','pRoi','—','填實價後顯示')
++cell('出價上限建議','pCap','—','市價×85%－總成本')
++'</div>'
++'<div class="inputrow"><label>附近實價（萬/坪）<input id="pmv'+i+'" type="number" step="0.1" min="0" placeholder="例：5.0" value="'+(gmv||'')+'"></label>'
++'<label>排除／整理預留（萬）<input id="prm'+i+'" type="number" step="1" min="0" value="'+removalEst(c)+'"></label>'
++'<button class="btn" onclick="showProfit('+i+')">算預估獲利</button></div>'
++'<div class="note">查實價：點下方「📈 附近實價」→ 選「土地」→ 縣市／鄉鎮市區 → 地段名稱貼上「'+esc(seg)+'」 <button class="btn ghost" style="padding:3px 10px;font-size:13px;color:#b45f12;border-color:#e8963c" onclick="copySeg(\''+esc(seg).replace(/'/g,'')+'\')">複製地段</button> → 看近一年單價填回來。</div>'
++'<div id="pr'+i+'"></div></div>'}
 function copySeg(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert('已複製地段：'+t+'，貼到實價登錄「地段名稱」查詢')}
 function showProfit(i){const c=window._shown[i],mv=+document.getElementById('pmv'+i).value,rm=+document.getElementById('prm'+i).value;
 const o=document.getElementById('pr'+i),box=document.getElementById('pb'+i),r=profitCalc(c,mv,rm);
 if(!r){o.innerHTML='<b>請先填附近實價每坪</b>（查上方實價登錄），或本案無面積需人工判讀。';return}
 const verdict=r.profit<=0?'🔴 以底價買已無利潤，不建議追價':r.roi>=30?'🟢 利潤好，查清風險可積極投':r.roi>=15?'🟡 利潤普通，守住出價上限':'🟠 利潤薄，排除費用一超支就虧';
-box.classList.toggle('good',r.roi>=15);box.classList.toggle('bad',r.profit<=0);
+box.classList.toggle('good',r.roi>=15);box.classList.toggle('bad',r.profit<=0);document.getElementById('pProfit'+i).textContent='NT$'+r.profit.toFixed(0)+'萬';document.getElementById('pRoi'+i).textContent=r.roi.toFixed(0)+'%';document.getElementById('pCap'+i).textContent='NT$'+r.cap85.toFixed(0)+'萬';
 o.innerHTML='<div class="big">'+verdict+'</div>'
 +'<table><tr><td>市價估值（實價'+mv+'萬/坪 × '+r.pg.toFixed(1)+'坪）</td><td><b>NT$'+r.market.toFixed(0)+'萬</b></td></tr>'
 +'<tr><td>底價（占市價 '+r.ratio.toFixed(0)+'%）</td><td>NT$'+r.price.toLocaleString()+'萬</td></tr>'
@@ -270,7 +301,17 @@ return '<p><b>🏚 地上物排除（'+kind+'）：</b>'+txt+' <a href="#/tools"
 function render(list){window._shown=list;const box=document.getElementById('cases');
 if(!CASES.length){box.innerHTML='<div class="empty" style="grid-column:1/-1"><h3>官方公告資料管線建置中</h3><p>正式資料每日自國產署開放資料與司法院公告更新；更新完成前，請先用下方官方入口查詢，或登記試用，新案上線即通知。</p><p><a class="btn" href="#/trial" onclick="go(\'trial\')">登記試用，新案通知我</a></p></div>';
 document.getElementById('matchInfo').textContent='目前尚無已串接案件';return}
-box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card case"><h3>'+esc(c.title)+'</h3><p class="meta">'+esc(c.type)+'・'+esc(c.county)+'・'+esc(c.round||'標售')+'・開標：'+esc(c.date||'依公告')+'<br>來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+'</p><div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div><p>'+flags(c).map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</p><button class="btn" onclick="toggle('+i+')">本案判讀＋總成本</button> '+(c.url?'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文</a>':'')+profitBox(c,i)+'<div class="mapbtns"><button class="btn" onclick="openMap('+i+')">🗺 標的位置地圖（紅針）</button><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景看現況</a><a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">📍 Google地圖導航</a></div><p class="meta">地號：'+esc(landQuery(c))+(hasCoord(c)?'・座標已定位':'・尚無座標，點地圖看地號查詢教學')+'</p>'+'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p>'+groundNote(c)+panel18(c,i)+'</div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
+box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card case">'
++'<div class="case-head"><div><h3>'+esc(c.title)+'</h3><p class="meta">'+esc(c.type)+'・'+esc(c.county)+'・'+esc(c.round||'標售')+'<br>地號：'+esc(landQuery(c))+(hasCoord(c)?'・座標已定位':'・尚無座標')+'</p>'
++'<div class="badges"><span class="flag y">開標 '+esc(c.date||'依公告')+'</span><span class="flag g">'+esc(c.county)+'</span>'+flags(c).map(f=>'<span class="flag '+f[0]+'">'+f[1]+'</span>').join('')+'</div></div>'
++'<div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div></div>'
++profitBox(c,i)
++'<div class="actions"><button class="btn" onclick="openMap('+i+')">🗺 標的位置</button>'
++'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景現況</a>'
++'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+lvrUrl(c)+'">📈 附近實價</a>'
++'<button class="btn" onclick="toggle('+i+')">判讀＋總成本</button></div>'
++'<p class="official">來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+(c.url?'　<a href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文 ›</a>':'')+'</p>'
++'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p>'+groundNote(c)+panel18(c,i)+'</div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
 document.getElementById('matchInfo').textContent='配對到 '+list.length+' 件（官方公告）';const gmv=+document.getElementById('fMv').value||0;if(gmv)list.forEach((c,i)=>showProfit(i));}
 
 function landQuery(c){return c.landQuery||String(c.title||'').split('、')[0].replace(/等\d+筆$/,'')}
