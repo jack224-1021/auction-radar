@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>法拍雷達｜土地・房屋・動產拍賣情報與判讀</title><meta name="description" content="法拍雷達：土地、法拍屋、動產全品類整合，單縣市版、全國版，風險紅旗、總成本試算、土地專業判讀。">
-<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#26160c"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="../auction-radar-site/icon-192.png"><link rel="manifest" href="../auction-radar-site/manifest.json"><meta name="theme-color" content="#26160c"><link rel="apple-touch-icon" href="../auction-radar-site/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f1e9;color:#241a12;line-height:1.6}
@@ -83,10 +83,53 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 .profit3{grid-template-columns:1fr;gap:8px}.pcell{padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center}.pcell .num{font-size:22px}.pcell .hint{grid-column:1/-1;font-size:12.5px}
 .actions{grid-template-columns:1fr 1fr}.inputrow{grid-template-columns:1fr 1fr}.inputrow .btn{grid-column:1/-1}}
 @media(max-width:640px){#tileMap{height:320px}{.hero h2{font-size:29px}.brand h1{font-size:26px}nav.tabs button{padding:8px 13px;font-size:14px}}
-</style></head><body>
+</style>
+<style id="radar-redesign-preview">
+/* UI/UX Pro Max preview layer: light, accessible, 44px touch, tabular numbers */
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important;line-height:1.65!important;letter-spacing:.01em}
+button,a.btn,.btn,select,input{min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+.card,.case,.plan,.stat,.tool,.feature{border-radius:20px!important;box-shadow:0 10px 30px rgba(90,72,30,.09),0 2px 6px rgba(90,72,30,.06)!important;border:1px solid #eadfc8!important}
+.btn{border-radius:14px!important;font-weight:800!important;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(90,72,30,.16)}
+table{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="radar-redesign-auction">
+body{background:#faf7f0!important;color:#241a12!important}
+.hero{background:linear-gradient(150deg,#fffdf7,#f6eedb)!important;color:#241a12!important;border-bottom:1px solid #eadfc8}
+.brand h1{color:#0b2340!important;letter-spacing:.02em}
+.brand small{color:#a07c1f!important}
+.hero h2{font-size:clamp(30px,4.5vw,44px)!important;line-height:1.25!important;color:#241a12}
+.hero h2 b{color:#a07c1f!important}
+.hero p{color:#5f4c38!important;font-size:17px!important;line-height:1.75}
+.pill{background:#fff!important;border:1px solid #e3d3ae!important;color:#6b5a26!important;font-weight:700}
+nav.tabs{background:rgba(255,253,247,.94)!important;backdrop-filter:blur(10px);border-bottom:1px solid #eadfc8}
+nav.tabs button{background:#fff!important;color:#6b5a26!important;border:1px solid #e3d3ae!important;min-height:44px}
+nav.tabs button.on{background:#0b2340!important;color:#f3d97e!important;border-color:#0b2340!important}
+.btn{background:#b7791f!important;color:#fff!important}
+.btn.ghost{background:#fff!important;color:#8a6d00!important;border:1px solid #d9c48a!important}
+.case{padding:30px 32px!important}
+.case h3{font-size:24px!important}
+.case-head .price{font-size:42px!important;color:#8a5a00!important}
+.profit{background:#fffaf0!important;border:1.5px solid #e3c878!important;border-radius:18px!important;padding:22px!important}
+.profit.good{background:#f2faf5!important;border-color:#7fc7a5!important}
+.profit-title{font-size:19px!important}
+.pcell{border-radius:16px!important;padding:16px!important;border-color:#eadfc8!important}
+.pcell .num{font-size:30px!important;color:#0b2340}
+.flag,.st{border-radius:999px!important;font-weight:800}
+th{background:#f4ead2!important;color:#5c4a16!important}
+footer{background:#fffdf7!important;color:#6d5844!important;border-top:1px solid #eadfc8}
+footer a{color:#8a6d00!important}
+.result{background:#fffaf0!important;color:#241a12!important;border:1.5px solid #e3c878}
+.result b{color:#8a5a00!important}
+@media(max-width:640px){.case{padding:22px 18px!important}.case-head .price{font-size:34px!important}.pcell .num{font-size:24px!important}.actions{grid-template-columns:1fr 1fr!important}}
+</style>
+</head><body>
 <div id="adminBar">最高權限測試模式：全方案全解鎖 <button onclick="exitAdmin()">退出</button></div>
 <header class="hero"><div class="wrap">
-<div class="brand"><img src="logo.png" alt="法拍雷達 LOGO" width="58" height="58"><div><h1>法拍雷達</h1><small>AUCTION RADAR・土地・房屋・動產</small><br><span class="tech-brand"><img src="hengdian-tech-logo.png" alt="恒典科技 LOGO" width="24" height="24">恒典科技出品</span></div></div>
+<div class="brand"><img src="../auction-radar-site/logo.png" alt="法拍雷達 LOGO" width="58" height="58"><div><h1>法拍雷達</h1><small>AUCTION RADAR・土地・房屋・動產</small><br><span class="tech-brand"><img src="../auction-radar-site/hengdian-tech-logo.png" alt="恒典科技 LOGO" width="24" height="24">恒典科技出品</span></div></div>
 <h2>先算利潤，再決定投不投<br>底價 vs 附近實價，<b>預估獲利先給你</b></h2>
 <p>整合司法院、行政執行署、國產署官方公告。每案先給結論：自動帶入同類型附近實價，立刻算預估獲利、報酬率與出價上限；標的在哪看地圖街景，地上物怎麼排除有專區，總共要準備多少現金一次算清。單縣市年費只要 NT$3,600，比老牌法拍資訊商便宜。</p>
 <span class="pill">全品類：土地＋房屋＋動產</span><span class="pill">單縣市版 NT$299/月</span><span class="pill">全國版 NT$499/月</span><span class="pill">專業版 NT$999/月</span><span class="pill">風險紅旗</span><span class="pill">總成本試算</span>
@@ -208,7 +251,7 @@ footer{background:#26160c;color:#cbb69a;padding:30px 0;font-size:14px}footer a{c
 <footer><div class="wrap">
 <p>法拍雷達資料來源：司法院、法務部行政執行署、財政部國有財產署等官方公開公告；地圖底圖為內政部國土測繪中心臺灣通用電子地圖 WMTS 開放服務，以官方公告為準。本平台為資訊與判讀服務，不代標、不經手保證金與投標金、不保證得標或獲利；複雜案件建議洽律師／地政士。</p>
 <p><a href="https://jack224-1021.github.io/hengdian-tender/">投標雷達</a>・<a href="https://jack224-1021.github.io/hengdian-culture/">恒典文化購書</a>・客服 LINE @144hombm</p>
-<p><span class="tech-foot"><img src="hengdian-tech-logo.png" alt="恒典科技 LOGO" width="34" height="34"><b>恒典科技出品</b></span></p><p>© 2026 恒典管理顧問有限公司 版權所有</p></div></footer>
+<p><span class="tech-foot"><img src="../auction-radar-site/hengdian-tech-logo.png" alt="恒典科技 LOGO" width="34" height="34"><b>恒典科技出品</b></span></p><p>© 2026 恒典管理顧問有限公司 版權所有</p></div></footer>
 <script>
 const COUNTIES=['臺北市','新北市','桃園市','臺中市','臺南市','高雄市','基隆市','新竹市','嘉義市','新竹縣','苗栗縣','彰化縣','南投縣','雲林縣','嘉義縣','屏東縣','宜蘭縣','花蓮縣','臺東縣','澎湖縣','金門縣','連江縣'];
 const sel=document.getElementById('fCounty');COUNTIES.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
@@ -239,11 +282,11 @@ return '<h4 style="margin:14px 0 4px">十八項判讀功能</h4><p style="font-s
 +it('1 VIP內容',OK,'本面板即 VIP 判讀內容，專業版全開＋人工額度')
 +it('2 是否拍賣過',EST,'本批公告同地號出現 '+dup+' 次；國產署標售無拍次，歷史拍賣需人工查')
 +it('3 謄本坪數',ping?EST:MAN,ping?('公告面積 '+area.toLocaleString()+'㎡ ≈ '+ping.toFixed(2)+' 坪（謄本為準）'):'公告未載面積，申請謄本確認')
-+it('4 實價行情',EST,(perPing?'底價約 NT$'+perPing.toFixed(1)+'萬/坪；':'')+(realOf(c)?('自動比對 '+realOf(c).scope+'・'+(realOf(c).categoryUsed||realOf(c).category)+' 中位數 '+realOf(c).medianWanPerPing+'萬/坪（n='+realOf(c).n+'）已帶入上方試算；'):'')+'<a target="_blank" rel="noopener" href="'+realUrl+'">實價登錄查「'+esc(seg)+'」 ›</a>')
++it('4 實價行情',EST,(perPing?'底價約 NT$'+perPing.toFixed(1)+'萬/坪；':'')+(realOf(c)?('自動比對 '+realOf(c).scope+'・'+(realOf(c).categoryUsed||realOf(c).category)+' 中位數 '+realOf(c).medianWanPerPing+'萬/坪（n='+realOf(c).n+'）已帶入上方試算；'):'')+'<a target="_blank" rel="noopener" href="../auction-radar-site/'+realUrl+'">實價登錄查「'+esc(seg)+'」 ›</a>')
 +it('5 平面圖',MAN,c.type==='房屋'?'建物測量成果圖需申請謄本':'土地以地籍圖為準，人工申請')
 +it('6 產權查封',MAN,(/持分|優先|共有人/.test(c.note||'')?'公告已揭露持分/優先承買等權利事項；':'')+'查封/抵押需謄本人工查核')
-+it('7 行情通',EST,'實價登錄＋底價每坪對照，<a target="_blank" rel="noopener" href="'+realUrl+'">開行情查詢 ›</a>')
-+it('8 地籍圖資',OK,'<a target="_blank" rel="noopener" href="'+nlsc+'">國土測繪圖資服務雲 ›</a> 地號定位套疊地籍圖')
++it('7 行情通',EST,'實價登錄＋底價每坪對照，<a target="_blank" rel="noopener" href="../auction-radar-site/'+realUrl+'">開行情查詢 ›</a>')
++it('8 地籍圖資',OK,'<a target="_blank" rel="noopener" href="../auction-radar-site/'+nlsc+'">國土測繪圖資服務雲 ›</a> 地號定位套疊地籍圖')
 +it('9 土地漲價額',MAN,'需歷年公告現值計算，人工申請')
 +it('10 降價比99%',EST,'門檻判讀：底價≈市價99% 幾乎沒折價，輸入市價試算見下')
 +it('11 降價比100%',EST,'門檻判讀：底價＝市價100% 無價差，靠總成本控管')
@@ -253,7 +296,7 @@ return '<h4 style="margin:14px 0 4px">十八項判讀功能</h4><p style="font-s
 +it('15 幾房隔局',c.type==='房屋'?MAN:OK,c.type==='房屋'?'格局需平面圖/現勘人工判讀':'土地案不適用')
 +it('16 類建蔽率',EST,(zone?esc(zone)+'：':'')+bcr(zone)+'（依當地自治條例為準）')
 +it('17 得標人背景',MAN,'拍定後以公開結果為準，人工彙整，不查個資')
-+it('18 實價成交紀錄',EST,'<a target="_blank" rel="noopener" href="'+realUrl+'">實價登錄成交查詢 ›</a> 深度彙整可人工申請')
++it('18 實價成交紀錄',EST,'<a target="_blank" rel="noopener" href="../auction-radar-site/'+realUrl+'">實價登錄成交查詢 ›</a> 深度彙整可人工申請')
 +'</div><p style="margin-top:10px">降價比試算：市價每坪 <input id="mv'+i+'" type="number" step="0.1" placeholder="萬/坪" style="width:110px;padding:7px"> <button class="btn" style="padding:8px 14px" onclick="disc('+i+','+(perPing?perPing.toFixed(3):0)+')">算降價比</button> <span id="dv'+i+'"></span></p>'
 +'<p><button class="btn" onclick="openMan('+i+')">申請人工判讀（謄本/平面圖/產權等）</button></p>'}
 function disc(i,perPing){const mv=+document.getElementById('mv'+i).value,o=document.getElementById('dv'+i);
@@ -331,10 +374,10 @@ box.innerHTML=list.map((c,i)=>{const p=+c.priceWan||0;return '<div class="card c
 +'<div class="price">NT$'+p.toLocaleString()+'萬<small> 底價</small></div></div>'
 +profitBox(c,i)
 +'<div class="actions"><button class="btn" onclick="openMap('+i+')">🗺 標的位置</button>'
-+'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景現況</a>'
-+'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+lvrUrl(c)+'">📈 附近實價</a>'
++'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="../auction-radar-site/'+streetUrl(c)+'">📷 街景現況</a>'
++'<a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="../auction-radar-site/'+lvrUrl(c)+'">📈 附近實價</a>'
 +'<button class="btn" onclick="toggle('+i+')">判讀＋總成本</button></div>'
-+'<p class="official">來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+(c.url?'　<a href="'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文 ›</a>':'')+'</p>'
++'<p class="official">來源：'+esc(c.source||'官方公告')+(c.caseNo?'・'+esc(c.caseNo):'')+(c.url?'　<a href="../auction-radar-site/'+esc(c.url)+'" target="_blank" rel="noopener">官方公告原文 ›</a>':'')+'</p>'
 +'<div class="detail" id="d'+i+'"><p>'+esc(c.note||'投標前務必核對官方公告：點交狀態、權利範圍、保證金與繳款期限。')+'</p><p>保證金約 NT$'+Math.round(p*0.2).toLocaleString()+'萬（底價2成，依公告）<br>預估總現金準備：約 NT$'+Math.round(p*1.06).toLocaleString()+'萬起（含稅費規費預留6%，未含修繕搬遷）</p>'+groundNote(c)+panel18(c,i)+'</div></div>'}).join('')||'<p>目前條件無符合案件，換條件或登記試用有新案即通知。</p>';
 document.getElementById('matchInfo').textContent='配對到 '+list.length+' 件（官方公告）';list.forEach((c,i)=>{if(+document.getElementById('pmv'+i).value)showProfit(i)});}
 
@@ -347,13 +390,13 @@ function gmapUrl(c){return hasCoord(c)?'https://www.google.com/maps/search/?api=
 function tileXY(lat,lng,z){const n=2**z,x=(lng+180)/360*n,lr=lat*Math.PI/180,y=(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n;return[x,y]}
 function openMap(i){const c=window._shown[i];document.getElementById('mapTitle').textContent='標的位置：'+landQuery(c);
 const m=document.getElementById('mapModal'),b=document.getElementById('mapBody');m.classList.add('open');
-const go=c.goland?'<a class="btn bigmap" target="_blank" rel="noopener" href="'+esc(c.goland)+'">🟨 看地籍圖・標的反黃（官方圖臺）</a><p style="margin:4px 0">點開直接定位到這筆地號，標的宗地反黃，看得到跟周邊道路、地段的相對位置；圖臺內可切換正射影像。</p>':'';
+const go=c.goland?'<a class="btn bigmap" target="_blank" rel="noopener" href="../auction-radar-site/'+esc(c.goland)+'">🟨 看地籍圖・標的反黃（官方圖臺）</a><p style="margin:4px 0">點開直接定位到這筆地號，標的宗地反黃，看得到跟周邊道路、地段的相對位置；圖臺內可切換正射影像。</p>':'';
 if(hasCoord(c)){const z=17,[x,y]=tileXY(+c.lat,+c.lng,z),tx=Math.floor(x),ty=Math.floor(y);
 let imgs='';for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const left=(tx+dx-x)*256+430,top=(ty+dy-y)*256+210;
 imgs+='<img alt="" style="left:calc(50% + '+(left-430)+'px);top:calc(50% + '+(top-210)+'px)" src="https://wmts.nlsc.gov.tw/wmts/EMAP/default/EPSG:3857/'+z+'/'+(ty+dy)+'/'+(tx+dx)+'">'
 +'<img alt="" style="left:calc(50% + '+(left-430)+'px);top:calc(50% + '+(top-210)+'px);opacity:.85" src="https://wmts.nlsc.gov.tw/wmts/LANDSECT/default/EPSG:3857/'+z+'/'+(ty+dy)+'/'+(tx+dx)+'">'}
-b.innerHTML=go+'<div id="tileMap">'+imgs+'<div class="hl"></div><div class="pin">📍</div></div><p>黃圈為標的大概位置（座標 '+c.lat+', '+c.lng+'，地號中心點附近，非宗地界址；精確反黃範圍看上方官方地籍圖）</p><p><a class="btn" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 Google 街景（標的座標）</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">Google 地圖開啟</a></p>';
-}else{b.innerHTML=go+'<p>街景：本案尚無座標，先用地段搜尋街景位置；精確位置以官方地籍圖反黃為準。</p><p><a class="btn" target="_blank" rel="noopener" href="'+streetUrl(c)+'">📷 街景（搜尋地段）</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="'+gmapUrl(c)+'">Google 地圖搜尋</a> <button class="btn ghost" style="color:#b45f12;border-color:#e8963c" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(landQuery(c)).replace(/'/g,"")+'\')">複製地號</button></p>'}}
+b.innerHTML=go+'<div id="tileMap">'+imgs+'<div class="hl"></div><div class="pin">📍</div></div><p>黃圈為標的大概位置（座標 '+c.lat+', '+c.lng+'，地號中心點附近，非宗地界址；精確反黃範圍看上方官方地籍圖）</p><p><a class="btn" target="_blank" rel="noopener" href="../auction-radar-site/'+streetUrl(c)+'">📷 Google 街景（標的座標）</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="../auction-radar-site/'+gmapUrl(c)+'">Google 地圖開啟</a></p>';
+}else{b.innerHTML=go+'<p>街景：本案尚無座標，先用地段搜尋街景位置；精確位置以官方地籍圖反黃為準。</p><p><a class="btn" target="_blank" rel="noopener" href="../auction-radar-site/'+streetUrl(c)+'">📷 街景（搜尋地段）</a> <a class="btn ghost" style="color:#b45f12;border-color:#e8963c" target="_blank" rel="noopener" href="../auction-radar-site/'+gmapUrl(c)+'">Google 地圖搜尋</a> <button class="btn ghost" style="color:#b45f12;border-color:#e8963c" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(landQuery(c)).replace(/'/g,"")+'\')">複製地號</button></p>'}}
 function closeMap(){document.getElementById('mapModal').classList.remove('open')}
 document.getElementById('mapModal').addEventListener('click',e=>{if(e.target.id==='mapModal')closeMap()});
 function toggle(i){document.getElementById('d'+i).classList.toggle('open')}
@@ -369,8 +412,8 @@ else list.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
 render(list);
 if(sort==='profit'&&!mv)document.getElementById('matchInfo').textContent+='（未填附近實價，暫依底價每坪低→高排序；填實價後依預估獲利排序）';
 if(sort==='profit'&&mv)document.getElementById('matchInfo').textContent+='（已依預估獲利高→低，實價 '+mv+' 萬/坪）';}
-async function loadCases(){try{const r=await fetch('cases.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
-CASES=Array.isArray(d.cases)?d.cases:[];try{const rr=await fetch('realprice.json',{cache:'no-store'});if(rr.ok)REAL=(await rr.json()).byCase||{}}catch(e){}
+async function loadCases(){try{const r=await fetch('../auction-radar-site/cases.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+CASES=Array.isArray(d.cases)?d.cases:[];try{const rr=await fetch('../auction-radar-site/realprice.json',{cache:'no-store'});if(rr.ok)REAL=(await rr.json()).byCase||{}}catch(e){}
 document.getElementById('dataInfo').textContent=CASES.length?('官方公告資料更新：'+(d.updated||'—')+'・共 '+CASES.length+' 件・來源：'+(d.source||'官方公開公告')):'官方公告資料管線建置中，每日自國產署開放資料更新；';
 }catch(e){CASES=[];document.getElementById('dataInfo').textContent='官方公告資料管線建置中，每日自國產署開放資料更新；'}
 filterCases()}
@@ -384,11 +427,11 @@ if(localStorage.getItem('ar_admin'))document.getElementById('adminBar').style.di
 function exitAdmin(){localStorage.removeItem('ar_admin');location.href=location.pathname}
 document.getElementById('trialForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('formMsg');msg.textContent='送出中…';
 const v=id=>document.getElementById(id).value;
-try{const r=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達登記-'+v('plan')+'-'+v('name'),方案:v('plan'),縣市:v('county'),姓名公司:v('name'),Email:v('email'),聯絡:v('contact'),需求:v('want')})});
+try{const r=await fetch('../auction-radar-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達登記-'+v('plan')+'-'+v('name'),方案:v('plan'),縣市:v('county'),姓名公司:v('name'),Email:v('email'),聯絡:v('contact'),需求:v('want')})});
 msg.textContent=r.ok?'✅ 登記成功，銷售部將聯繫您開通。':'送出失敗，請加 LINE @144hombm 聯繫。'}catch(_){msg.textContent='送出失敗，請加 LINE @144hombm 聯繫。'}});
 document.getElementById('manForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('mMsg');msg.textContent='送出中…';
 const v=id=>document.getElementById(id).value;
-try{const r=await fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達人工判讀申請-'+v('mItem'),案件:v('mCase'),項目:v('mItem'),姓名公司:v('mName'),Email:v('mEmail'),聯絡:v('mContact'),備註:v('mNote')})});
+try{const r=await fetch('../auction-radar-site/https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'法拍雷達人工判讀申請-'+v('mItem'),案件:v('mCase'),項目:v('mItem'),姓名公司:v('mName'),Email:v('mEmail'),聯絡:v('mContact'),備註:v('mNote')})});
 msg.textContent=r.ok?'✅ 申請已送出，銷售部將先報價確認規費與時程。':'送出失敗，請加 LINE @144hombm 聯繫。'}catch(_){msg.textContent='送出失敗，請加 LINE @144hombm 聯繫。'}});
 fromHash();loadCases();calc();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
